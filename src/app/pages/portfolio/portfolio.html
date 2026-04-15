@@ -1,0 +1,68 @@
+<!-- 🎥 PORTFOLIO HERO -->
+<section class="portfolio-hero bg-stone section-padding" data-aos="fade-down">
+  <div class="container">
+    <div class="grid-2">
+      <div class="hero-left">
+        <h1 class="serif" style="font-size: 5rem; line-height: 1.1;">Spatial <br><span class="gold italic">Poetry.</span></h1>
+      </div>
+      <div class="hero-right">
+        <p class="description text-light" style="margin-top: 4rem; max-width: 500px;">Curating a unique vision where architecture meets emotion and structure defines personality. Our works are more than buildings; they are stories written in stone and light.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🖼️ ASYMMETRICAL GRID -->
+<section class="portfolio-grid-section section-padding">
+  <div class="container">
+    <div class="editorial-grid">
+      @for (project of projects; track project.id; let i = $index) {
+        <div class="project-item" 
+             [class.featured]="i % 3 === 0" 
+             [attr.data-aos]="i % 2 === 0 ? 'fade-up-right' : 'fade-up-left'">
+          <div class="project-visual" [style.background-image]="'url(' + project.cover_image + ')'">
+            <div class="project-overlay">
+              <button class="btn-box">EXPLORE PROJECT</button>
+            </div>
+          </div>
+          <div class="project-meta mt-4">
+            <span class="project-loc gold uppercase letter-spacing-1" style="font-size: 0.7rem;">{{ project.location }}</span>
+            <h3 class="serif text-2xl mt-1">{{ project.title }}</h3>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 🗨️ CLIENT EXPERIENCES -->
+<section class="feedback-section section-padding bg-stone">
+  <div class="container">
+    <div class="section-header text-center mb-20" data-aos="fade-up">
+      <h2 class="serif text-4xl">Client Experiences</h2>
+    </div>
+    
+    <div class="feedback-grid grid-2">
+      @for (fb of feedbacks; track fb.id; let i = $index) {
+        <div class="feedback-card" [attr.data-aos]="i % 2 === 0 ? 'fade-right' : 'fade-left'">
+          <span class="quote-mark gold">“</span>
+          <p class="feedback-text italic serif text-lg">{{ fb.description }}</p>
+          <div class="client-info mt-6">
+            <span class="client-name font-bold">{{ fb.client_name }}</span>
+            <span class="client-company text-light block text-sm">{{ fb.company }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 🚀 BEGIN YOUR JOURNEY -->
+<section class="cta section-padding bg-dark white text-center">
+  <div class="container" data-aos="zoom-in">
+    <div class="cta-content">
+      <h2 class="serif text-5xl mb-6">Begin your journey.</h2>
+      <button class="btn-gold" routerLink="/contact">GET IN TOUCH</button>
+    </div>
+  </div>
+</section>

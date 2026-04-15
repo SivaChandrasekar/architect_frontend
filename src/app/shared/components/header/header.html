@@ -1,0 +1,25 @@
+<header class="header">
+  <a routerLink="/" class="logo">AUREATE ATELIER</a>
+
+  <nav class="desktop-nav">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/portfolio" routerLinkActive="active">Portfolio</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  </nav>
+
+  <div class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" [class.active]="menuOpen">
+  <nav class="mobile-nav">
+    <a routerLink="/home" (click)="toggleMenu()">Home</a>
+    <a routerLink="/portfolio" (click)="toggleMenu()">Portfolio</a>
+    <a routerLink="/about" (click)="toggleMenu()">About</a>
+    <a routerLink="/contact" (click)="toggleMenu()">Contact</a>
+  </nav>
+</div>

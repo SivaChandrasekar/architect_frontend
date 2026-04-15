@@ -1,0 +1,152 @@
+.header {
+  height: 80px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4rem;
+  transition: var(--transition);
+  
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--primary-gold);
+    letter-spacing: 0.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .desktop-nav {
+    display: flex;
+    gap: 3rem;
+    
+    a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15rem;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      cursor: pointer;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--primary-gold);
+        transition: var(--transition);
+      }
+      
+      &:hover, &.active {
+        color: var(--white);
+        &::after { width: 100%; }
+      }
+    }
+  }
+}
+
+/* 🍔 HAMBURGER ANIMATION */
+.hamburger {
+  display: none;
+  width: 30px;
+  height: 20px;
+  position: relative;
+  cursor: pointer;
+  z-index: 1100;
+  
+  span {
+    display: block;
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    background: var(--primary-gold);
+    border-radius: 2px;
+    opacity: 1;
+    left: 0;
+    transform: rotate(0deg);
+    transition: .25s ease-in-out;
+    
+    &:nth-child(1) { top: 0px; }
+    &:nth-child(2) { top: 9px; }
+    &:nth-child(3) { top: 18px; }
+  }
+  
+  &.open span {
+    &:nth-child(1) { top: 9px; transform: rotate(135deg); }
+    &:nth-child(2) { opacity: 0; left: -60px; }
+    &:nth-child(3) { top: 9px; transform: rotate(-135deg); }
+  }
+}
+
+/* 📱 MOBILE MENU */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-dark);
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  
+  &.active {
+    transform: translateY(0);
+  }
+  
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+    
+    a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 2rem;
+      font-family: var(--font-serif);
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      transition: var(--transition);
+      cursor: pointer;
+      &:hover { color: var(--primary-gold); }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .header { padding: 0 1.5rem; }
+  .desktop-nav { display: none; }
+  .hamburger { display: block; }
+}
+
+/* For pages with search/dark backgrounds */
+.header:not(.scrolled) {
+  nav a { color: var(--white); }
+}
+
+.hamburger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header { padding: 0 1.5rem; }
+  nav { display: none; }
+  
+  .hamburger {
+    display: block;
+  }
+}

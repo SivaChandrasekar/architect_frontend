@@ -1,0 +1,136 @@
+<!-- 🏛️ HERO SECTION -->
+<section class="hero" [ngStyle]="{'background-image': 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(' + heroSection?.image_url + ')'}">
+  <div class="hero-content container">
+    <h1 data-aos="fade-up" data-aos-duration="1500">{{ heroSection?.title || 'Crafting Sophisticated Spaces' }}</h1>
+    <p data-aos="fade-up" data-aos-delay="300">{{ heroSection?.description || 'Architectural excellence in every detail.' }}</p>
+    <button class="btn-gold" data-aos="fade-up" data-aos-delay="600" routerLink="/portfolio">VIEW PROJECTS</button>
+  </div>
+</section>
+
+<!-- ✍️ SPATIAL POETRY (INTRO) -->
+<section class="intro section-padding" data-aos="fade-up">
+  <div class="container grid-2">
+    <div class="intro-text">
+      <h2 class="serif">Spatial <br><span class="gold italic">Poetry.</span></h2>
+    </div>
+    <div class="intro-media">
+      <p class="description">{{ featureSection?.description || 'Architecture is a visual art, and the buildings speak for themselves.' }}</p>
+      <div class="media-preview" [style.background-image]="'url(' + featureSection?.image_url + ')'" data-aos="zoom-out">
+        <div class="play-indicator">
+          <span>Explore Story</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🔘 EDITORIAL SECTION (B&W) -->
+<section class="editorial section-padding bg-stone">
+  <div class="container">
+    <div class="grid-2 mb-10">
+      <div class="editorial-heading" data-aos="fade-right">
+        <h2 class="serif" style="font-size: 3rem; line-height: 1.1;">The intersection <br>of structural <br>integrity and <br><span class="italic">poetic light.</span></h2>
+      </div>
+      <div class="editorial-copy" data-aos="fade-left">
+        <p class="text-light">Curating a vision where architecture meets emotion. Every project is a testament to the balance of form, function, and the ethereal quality of light and space.</p>
+      </div>
+    </div>
+    <div class="large-editorial-image" data-aos="reveal-up">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Architecture" style="width: 100%; height: 700px; object-fit: cover; filter: grayscale(1);">
+      <div class="image-caption mt-4">
+        <p class="serif italic">Minimalist Japanese Architecture Study, 2024</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🏗️ SELECTED WORKS -->
+<section class="works section-padding">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="serif">Selected Works</h2>
+      <a routerLink="/portfolio" class="view-all gold">Explore All</a>
+    </div>
+
+    <div class="works-grid">
+      @for (project of projects; track project.id; let i = $index) {
+        <div class="work-card" [attr.data-aos]="i % 2 === 0 ? 'fade-right' : 'fade-left'">
+          <div class="card-image" [style.background-image]="'url(' + (project.cover_image || '') + ')'"></div>
+          <div class="card-info">
+            <span class="location">{{ project.location }}</span>
+            <h3 class="serif">{{ project.title }}</h3>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 🛠️ EXPERT SERVICES -->
+<section class="services section-padding bg-stone">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <h2 class="serif">Expert Services</h2>
+    </div>
+    <div class="services-grid grid-3">
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <span class="service-num">01</span>
+        <h3 class="serif">Architecture & Design</h3>
+        <p>Creating structures that balance form, function, and aesthetic appeal.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <span class="service-num">02</span>
+        <h3 class="serif">Interior Design</h3>
+        <p>Curating spaces that reflect personality and enhance the living experience.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <span class="service-num">03</span>
+        <h3 class="serif">Construction</h3>
+        <p>Bringing blueprints to life with precision and uncompromising quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🏢 VISIT THE STUDIO -->
+<section class="studio section-padding">
+  <div class="container grid-2">
+    <div class="studio-info" data-aos="fade-right">
+      <h2 class="serif">Visit The <br>Studio</h2>
+      @if (location) {
+        <div class="address" data-aos="fade-up" data-aos-delay="200">
+          <p>{{ location.address }}</p>
+          <p>{{ location.city }}, {{ location.country }}</p>
+          <p class="gold mt-4">{{ location.postal_code }}</p>
+        </div>
+      }
+    </div>
+    <div class="studio-map" data-aos="fade-left">
+      <iframe
+        width="100%"
+        height="450"
+        frameborder="0"
+        style="border:0; filter: grayscale(1) invert(0.1);"
+        [src]="'https://maps.google.com/maps?q=' + location?.lat + ',' + location?.lng + '&z=' + (location?.zoom || 14) + '&output=embed' | safeUrl"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 🗨️ TESTIMONIAL -->
+<section class="quote-section section-padding bg-stone">
+  <div class="container text-center" data-aos="zoom-in">
+    <span class="quote-icon gold">“</span>
+    <h2 class="serif italic">Finely balanced between art and utility.</h2>
+    <div class="quote-divider"></div>
+  </div>
+</section>
+
+<!-- 🚀 BEGIN YOUR JOURNEY -->
+<section class="cta section-padding bg-dark white text-center">
+  <div class="container" data-aos="fade-up">
+    <h2 class="serif mb-4">Begin your journey.</h2>
+    <button class="btn-gold" routerLink="/contact">GET IN TOUCH</button>
+  </div>
+</section>

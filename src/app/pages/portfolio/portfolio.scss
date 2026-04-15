@@ -1,0 +1,108 @@
+/* 🎥 PORTFOLIO HERO */
+.portfolio-hero {
+  .description {
+    line-height: 1.8;
+    letter-spacing: 0.02rem;
+  }
+}
+
+/* 🖼️ EDITORIAL GRID */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  
+  .project-item {
+    cursor: pointer;
+    
+    .project-visual {
+      height: 450px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      
+      .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: var(--transition);
+        
+        .btn-box {
+          background: transparent;
+          color: white;
+          border: 1px solid white;
+          padding: 1rem 2rem;
+          font-size: 0.75rem;
+          letter-spacing: 0.2rem;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: var(--transition);
+          &:hover {
+            background: white;
+            color: black;
+          }
+        }
+      }
+    }
+    
+    &:hover {
+      .project-overlay { opacity: 1; }
+      .project-visual { transform: scale(0.98); }
+    }
+    
+    /* Editorial Layout Logic */
+    &.featured {
+      grid-column: span 2;
+      .project-visual { height: 600px; }
+    }
+  }
+}
+
+/* 🗨️ FEEDBACKS */
+.feedback-grid {
+  gap: 5rem;
+  .feedback-card {
+    .quote-mark {
+      font-size: 5rem;
+      line-height: 0;
+      display: block;
+      margin-bottom: 2rem;
+    }
+    .feedback-text {
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    .project-item.featured { grid-column: span 1; }
+  }
+  .portfolio-hero h1 { font-size: 3.5rem; }
+}
+
+@media (max-width: 768px) {
+  .portfolio-hero {
+    h1 { font-size: 2.5rem; }
+    .hero-right .description { margin-top: 1.5rem; }
+  }
+  
+  .editorial-grid {
+    gap: 2rem;
+    .project-item .project-visual { height: 350px; }
+  }
+  
+  .feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
