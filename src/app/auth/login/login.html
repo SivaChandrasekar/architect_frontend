@@ -1,1 +1,47 @@
-<p>login works!</p>
+<div class="login-container">
+  <div class="luxury-overlay"></div>
+  
+  <div class="login-card" data-aos="zoom-in">
+    <div class="card-header">
+      <h1 class="serif">SJ ARCHITECTS</h1>
+      <p>Studio Administration</p>
+    </div>
+
+    <form (submit)="login()" class="login-form">
+      <div class="input-group">
+        <label>Username</label>
+        <input 
+          type="text" 
+          [(ngModel)]="username" 
+          name="username" 
+          placeholder="Enter username"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input 
+          type="password" 
+          [(ngModel)]="password" 
+          name="password" 
+          placeholder="••••••••"
+          required
+        >
+      </div>
+
+      <div class="error-msg" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <button type="submit" [disabled]="loading" class="login-btn">
+        <span *ngIf="!loading">LOG IN</span>
+        <span *ngIf="loading" class="loader"></span>
+      </button>
+    </form>
+
+    <div class="card-footer">
+      <a routerLink="/" class="back-link">Return to Site</a>
+    </div>
+  </div>
+</div>

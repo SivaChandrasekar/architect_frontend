@@ -1,23 +1,29 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { Footer } from './shared/components/footer/footer';
 import { Header } from './shared/components/header/header';
-import * as AOS from 'aos';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer],
+  standalone: true,
+  imports: [RouterOutlet, Header, Footer, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
   protected readonly title = signal('sj_architects');
+  showNav = true;
+
+  constructor(private router: Router) {}
 
   ngOnInit() {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      easing: 'ease-in-out'
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe((event: any) => {
+      const url = event.urlAfterRedirects;
+      this.showNav = !(url.includes('/login') || url.includes('/dashboard'));
     });
   }
 }

@@ -55,14 +55,14 @@
   }
 }
 
-/* 🍔 HAMBURGER ANIMATION */
+/* 🍔 HAMBURGER ICON (Hidden on Desktop, Visible on Mobile) */
 .hamburger {
-  display: none;
+  display: none; /* Hidden by default on desktop */
   width: 30px;
   height: 20px;
   position: relative;
   cursor: pointer;
-  z-index: 1100;
+  z-index: 1200; /* Higher than overlay */
   
   span {
     display: block;
@@ -82,13 +82,13 @@
   }
   
   &.open span {
-    &:nth-child(1) { top: 9px; transform: rotate(135deg); }
+    &:nth-child(1) { top: 9px; transform: rotate(135deg); background: var(--white); }
     &:nth-child(2) { opacity: 0; left: -60px; }
-    &:nth-child(3) { top: 9px; transform: rotate(-135deg); }
+    &:nth-child(3) { top: 9px; transform: rotate(-135deg); background: var(--white); }
   }
 }
 
-/* 📱 MOBILE MENU */
+/* 📱 MOBILE MENU OVERLAY */
 .mobile-menu-overlay {
   position: fixed;
   top: 0;
@@ -96,7 +96,7 @@
   width: 100%;
   height: 100vh;
   background: var(--bg-dark);
-  z-index: 1050;
+  z-index: 1100;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -106,47 +106,54 @@
   &.active {
     transform: translateY(0);
   }
+
+  .close-menu {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 3rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 1200;
+    &:hover { color: var(--primary-gold); transform: scale(1.1); }
+  }
   
   .mobile-nav {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 2.5rem;
     text-align: center;
     
     a {
       color: var(--white);
       text-decoration: none;
-      font-size: 2rem;
+      font-size: 2.5rem;
       font-family: var(--font-serif);
-      letter-spacing: 0.2rem;
+      letter-spacing: 0.3rem;
       text-transform: uppercase;
       transition: var(--transition);
       cursor: pointer;
-      &:hover { color: var(--primary-gold); }
+      &:hover { 
+        color: var(--primary-gold);
+        transform: scale(1.05);
+      }
     }
   }
 }
 
+/* 🔌 RESPONSIVE LOGIC */
 @media (max-width: 900px) {
-  .header { padding: 0 1.5rem; }
-  .desktop-nav { display: none; }
-  .hamburger { display: block; }
-}
-
-/* For pages with search/dark backgrounds */
-.header:not(.scrolled) {
-  nav a { color: var(--white); }
-}
-
-.hamburger {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .header { padding: 0 1.5rem; }
-  nav { display: none; }
-  
-  .hamburger {
-    display: block;
+  .header {
+    padding: 0 1.5rem;
+    .desktop-nav { display: none; }
+    .hamburger { display: block; }
   }
+}
+
+@media (max-width: 480px) {
+  .header .logo { font-size: 1.1rem; }
+  .mobile-menu-overlay .mobile-nav a { font-size: 2rem; }
 }

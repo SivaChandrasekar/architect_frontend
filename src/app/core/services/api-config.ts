@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class ApiConfig {
 
-  BASE_URL = 'http://localhost:8080';
+  BASE_URL = 'http://localhost:8090';
 
   HOME = `${this.BASE_URL}/home`;
   PROJECT = `${this.BASE_URL}/project`;
@@ -14,4 +14,5 @@ export class ApiConfig {
   FEEDBACK = `${this.BASE_URL}/feedback`;
   ABOUT = `${this.BASE_URL}/about`;
   LOGIN = `${this.BASE_URL}/login`;
+  UPLOAD = `${this.BASE_URL}/upload`;
 }

@@ -1,0 +1,126 @@
+<div class="dashboard-wrapper">
+  <!-- Mobile Menu Button -->
+  <button class="mobile-toggle" (click)="sidebarOpen = !sidebarOpen">
+    <span *ngIf="!sidebarOpen">☰</span>
+    <span *ngIf="sidebarOpen">×</span>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.mobile-open]="sidebarOpen">
+    <div class="sidebar-header">
+      <h2 class="serif">ADMIN</h2>
+      <p>SJ ARCHITECTS</p>
+    </div>
+    <nav class="sidebar-nav">
+      <button 
+        [class.active]="activeTab === 'sections'" 
+        (click)="activeTab = 'sections'; sidebarOpen = false">
+        Home Sections
+      </button>
+      <button 
+        [class.active]="activeTab === 'location'" 
+        (click)="activeTab = 'location'; sidebarOpen = false">
+        Location Settings
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">LOGOUT</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <div class="overlay" *ngIf="sidebarOpen" (click)="sidebarOpen = false"></div>
+    <header class="content-header">
+      <h1 class="serif">{{ activeTab === 'sections' ? 'Home Page Content' : 'Office Location' }}</h1>
+      <div class="status-indicator" [class.visible]="statusMsg">{{ statusMsg }}</div>
+    </header>
+
+    <!-- Home Sections Tab -->
+    <div *ngIf="activeTab === 'sections'" class="tab-pane">
+      <div class="section-list">
+        <div *ngFor="let s of sections" class="admin-card">
+          <div class="card-type">{{ s.section_type | uppercase }} SECTION</div>
+          
+          <div class="form-grid">
+            <div class="input-group full">
+              <label>Title</label>
+              <input type="text" [(ngModel)]="s.title">
+            </div>
+            
+            <div class="input-group full">
+              <label>Description</label>
+              <textarea [(ngModel)]="s.description"></textarea>
+            </div>
+
+            <div class="input-group full">
+              <label>Image (Upload from Local or edit URL)</label>
+              <div class="upload-control">
+                <img *ngIf="s.image_url" [src]="s.image_url.startsWith('/') ? 'http://localhost:8090' + s.image_url : s.image_url" class="thumbnail">
+                <div class="upload-actions">
+                  <input type="text" [(ngModel)]="s.image_url" placeholder="/uploads/..." class="url-input">
+                  <input type="file" #fileInput (change)="onFileSelected($event, s)" hidden accept="image/*,video/mp4">
+                  <button type="button" class="upload-btn" (click)="fileInput.click()" [disabled]="uploadingSectionId === s.id">
+                    {{ uploadingSectionId === s.id ? 'UPLOADING...' : 'UPLOAD NEW FILE' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Company/Caption Name</label>
+              <input type="text" [(ngModel)]="s.company_name">
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="save-btn" (click)="updateSection(s)" [disabled]="loading">SAVE CHANGES</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location Tab -->
+    <div *ngIf="activeTab === 'location'" class="tab-pane">
+      <div class="admin-card location-card">
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Office Name</label>
+            <input type="text" [(ngModel)]="location.name">
+          </div>
+          <div class="input-group">
+            <label>Address</label>
+            <input type="text" [(ngModel)]="location.address">
+          </div>
+          <div class="input-group">
+            <label>City</label>
+            <input type="text" [(ngModel)]="location.city">
+          </div>
+          <div class="input-group">
+            <label>Postal Code</label>
+            <input type="text" [(ngModel)]="location.postal_code">
+          </div>
+          <div class="input-group">
+            <label>Latitude</label>
+            <input type="number" [(ngModel)]="location.lat">
+          </div>
+          <div class="input-group">
+            <label>Longitude</label>
+            <input type="number" [(ngModel)]="location.lng">
+          </div>
+          <div class="input-group">
+            <label>Map Zoom</label>
+            <input type="number" [(ngModel)]="location.zoom">
+          </div>
+          <div class="input-group">
+            <label>Marker Tip</label>
+            <input type="text" [(ngModel)]="location.marker_title">
+          </div>
+        </div>
+        <div class="card-actions mt-6">
+          <button class="save-btn" (click)="saveLocation()" [disabled]="loading">UPDATE LOCATION</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
