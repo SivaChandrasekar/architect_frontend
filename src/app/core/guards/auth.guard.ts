@@ -1,17 +1,32 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 
+/**
+ * Prevents unauthenticated users from accessing protected routes
+ */
 export const authGuard = () => {
   const router = inject(Router);
   const token = localStorage.getItem('token');
 
   if (token) {
-    // Optional: Add logic here to decode JWT and check expiration
-    // For now, we trust the backend to reject expired tokens via Interceptor
     return true;
   }
 
-  // Redirect to login if no token
   router.navigate(['/login']);
+  return false;
+};
+
+/**
+ * Prevents authenticated users from accessing guest routes (like Login)
+ */
+export const guestGuard = () => {
+  const router = inject(Router);
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    return true;
+  }
+
+  router.navigate(['/dashboard']);
   return false;
 };

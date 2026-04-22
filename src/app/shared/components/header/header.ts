@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Router, NavigationEnd, RouterModule } from '@angular/router';
+import { Component, HostListener } from '@angular/core';
+import { filter } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -10,13 +11,24 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./header.scss']
 })
 export class Header {
-
-  // 🔹 mobile menu state
   menuOpen: boolean = false;
+  isSticky: boolean = false;
+  isAboutPage: boolean = false;
 
-  // 🔹 toggle function
+  constructor(private router: Router) {
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe((event: any) => {
+      this.isAboutPage = event.urlAfterRedirects.includes('/about');
+    });
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isSticky = window.pageYOffset > 50;
+  }
+
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
   }
-
 }

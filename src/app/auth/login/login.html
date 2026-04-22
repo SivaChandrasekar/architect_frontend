@@ -1,33 +1,21 @@
 <div class="login-container">
   <div class="luxury-overlay"></div>
-  
+
   <div class="login-card" data-aos="zoom-in">
     <div class="card-header">
-      <h1 class="serif">SJ ARCHITECTS</h1>
+      <h1 class="serif">SJ ARCHITECTS & BUILDERS</h1>
       <p>Studio Administration</p>
     </div>
 
     <form (submit)="login()" class="login-form">
       <div class="input-group">
         <label>Username</label>
-        <input 
-          type="text" 
-          [(ngModel)]="username" 
-          name="username" 
-          placeholder="Enter username"
-          required
-        >
+        <input type="text" [(ngModel)]="username" name="username" placeholder="Enter username" required>
       </div>
 
       <div class="input-group">
         <label>Password</label>
-        <input 
-          type="password" 
-          [(ngModel)]="password" 
-          name="password" 
-          placeholder="••••••••"
-          required
-        >
+        <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required>
       </div>
 
       <div class="error-msg" *ngIf="error">

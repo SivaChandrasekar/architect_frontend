@@ -1,68 +1,151 @@
-<!-- 🎥 PORTFOLIO HERO -->
-<section class="portfolio-hero bg-stone section-padding" data-aos="fade-down">
+<!-- ✍️ EDITORIAL HEADER -->
+<section class="editorial-header section-padding" data-aos="fade-down">
   <div class="container">
-    <div class="grid-2">
-      <div class="hero-left">
-        <h1 class="serif" style="font-size: 5rem; line-height: 1.1;">Spatial <br><span class="gold italic">Poetry.</span></h1>
+    <div class="header-flex">
+      <div class="title-block">
+        <h1 class="serif luxury-title">Spatial <br><span class="gold italic">Poetry.</span></h1>
       </div>
-      <div class="hero-right">
-        <p class="description text-light" style="margin-top: 4rem; max-width: 500px;">Curating a unique vision where architecture meets emotion and structure defines personality. Our works are more than buildings; they are stories written in stone and light.</p>
+      <div class="description-block">
+        <p class="description">
+          {{ videos[0]?.description || 'Curating environments where light, material, and silence converge to define the
+          art of living.' }}
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 🖼️ ASYMMETRICAL GRID -->
-<section class="portfolio-grid-section section-padding">
+<!-- 🎥 VIDEO HERO SECTION -->
+<section class="video-hero-section container" data-aos="reveal-up">
+  <div class="video-container" *ngFor="let v of videos; let first = first">
+    <ng-container *ngIf="first">
+      <video #heroVideo [src]="v.video_url | safeUrl" autoplay muted loop playsinline class="hero-video"
+        (click)="toggleVideo(heroVideo)"></video>
+      <div class="video-overlay" [class.hidden]="!heroVideo.paused" (click)="toggleVideo(heroVideo)">
+        <div class="play-indicator" [class.paused]="heroVideo.paused">
+          <svg viewBox="0 0 24 24" fill="white" width="48" height="48" *ngIf="heroVideo.paused">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="white" width="48" height="48" *ngIf="!heroVideo.paused">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </div>
+        <div class="video-title">
+          <h2 class="serif">{{ v.title }}</h2>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</section>
+
+<!-- 🖼️ SELECTED WORKS GRID -->
+<section class="selected-works section-padding">
   <div class="container">
+    <div class="grid-header">
+      <h2 class="serif">Selected Works</h2>
+      <div class="filter-controls">
+        <button [class.active]="activeFilter === 'architecture'"
+          (click)="setFilter('architecture')">ARCHITECTURE</button>
+        <span class="divider">/</span>
+        <button [class.active]="activeFilter === 'construction'"
+          (click)="setFilter('construction')">CONSTRUCTION</button>
+      </div>
+    </div>
+
     <div class="editorial-grid">
-      @for (project of projects; track project.id; let i = $index) {
-        <div class="project-item" 
-             [class.featured]="i % 3 === 0" 
-             [attr.data-aos]="i % 2 === 0 ? 'fade-up-right' : 'fade-up-left'">
-          <div class="project-visual" [style.background-image]="'url(' + project.cover_image + ')'">
-            <div class="project-overlay">
-              <button class="btn-box">EXPLORE PROJECT</button>
-            </div>
-          </div>
-          <div class="project-meta mt-4">
-            <span class="project-loc gold uppercase letter-spacing-1" style="font-size: 0.7rem;">{{ project.location }}</span>
-            <h3 class="serif text-2xl mt-1">{{ project.title }}</h3>
+      @for (project of filteredProjects; track project.id; let i = $index) {
+      <div class="project-card" [ngClass]="{
+               'tall': i % 4 === 0,
+               'small-high': i % 4 === 1,
+               'square': i % 4 === 2,
+               'wide': i % 4 === 3
+             }" (click)="openProject(project)" data-aos="fade-up">
+        <div class="image-wrapper">
+          <img [src]="project.cover_image" class="main-image-img" alt="{{ project.title }}">
+          <div class="hover-info">
+            <span class="view-text">EXPLORE PROJECT</span>
           </div>
         </div>
+        <div class="card-meta">
+          <span class="location uppercase gold">{{ project.location }}</span>
+          <div class="title-arrow">
+            <h3 class="serif">{{ project.title }}</h3>
+            <svg viewBox="0 0 24 24" fill="none" class="arrow-icon">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
       }
     </div>
   </div>
 </section>
 
 <!-- 🗨️ CLIENT EXPERIENCES -->
-<section class="feedback-section section-padding bg-stone">
+<section class="client-testimonials section-padding bg-stone">
   <div class="container">
-    <div class="section-header text-center mb-20" data-aos="fade-up">
-      <h2 class="serif text-4xl">Client Experiences</h2>
-    </div>
-    
-    <div class="feedback-grid grid-2">
-      @for (fb of feedbacks; track fb.id; let i = $index) {
-        <div class="feedback-card" [attr.data-aos]="i % 2 === 0 ? 'fade-right' : 'fade-left'">
-          <span class="quote-mark gold">“</span>
-          <p class="feedback-text italic serif text-lg">{{ fb.description }}</p>
-          <div class="client-info mt-6">
-            <span class="client-name font-bold">{{ fb.client_name }}</span>
-            <span class="client-company text-light block text-sm">{{ fb.company }}</span>
+    <div class="testimonial-grid">
+      <div class="testimonial-header">
+        <h2 class="serif">Client <br>Experiences</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="testimonial-container">
+        @if (feedbacks.length > 0) {
+        <div class="feedback-item transition-fade">
+          <span class="quote-mark">“</span>
+          <p class="serif italic">{{ feedbacks[currentFeedbackIndex].description }}</p>
+          <div class="client-info">
+            <span class="name">{{ feedbacks[currentFeedbackIndex].client_name }}</span>
+            <span class="dash">—</span>
+            <span class="company">{{ feedbacks[currentFeedbackIndex].company }}</span>
           </div>
         </div>
-      }
+        }
+
+        <div class="carousel-nav">
+          <button (click)="prevFeedback()" class="nav-arrow">‹</button>
+          <div class="nav-dots">
+            <span *ngFor="let f of feedbacks; let i = index" [class.active]="i === currentFeedbackIndex"
+              (click)="currentFeedbackIndex = i; resetAutoplay()"></span>
+          </div>
+          <button (click)="nextFeedback()" class="nav-arrow">›</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 🚀 BEGIN YOUR JOURNEY -->
-<section class="cta section-padding bg-dark white text-center">
-  <div class="container" data-aos="zoom-in">
-    <div class="cta-content">
-      <h2 class="serif text-5xl mb-6">Begin your journey.</h2>
-      <button class="btn-gold" routerLink="/contact">GET IN TOUCH</button>
+<section class="final-cta section-padding bg-dark white text-center">
+  <div class="container">
+    <p class="small-tag gold uppercase">ABOUT US</p>
+    <h2 class="serif cta-large white-text">Begin your journey.</h2>
+    <div class="cta-action mt-10">
+      <button class="outline-btn" routerLink="/contact">Get in Touch</button>
     </div>
   </div>
 </section>
+
+<!-- 🖼️ PROJECT MODAL CAROUSEL -->
+<div class="modal-overlay" *ngIf="selectedProject" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()">×</button>
+
+    <div class="carousel-container">
+      <button class="nav-btn prev" (click)="prevImage($event)">‹</button>
+
+      <div class="carousel-stage">
+        <div class="slide-indicator">{{ currentImgIndex + 1 }} / {{ selectedProject.images?.length }}</div>
+        <img [src]="selectedProject.images[currentImgIndex]" class="slide-img">
+      </div>
+
+      <button class="nav-btn next" (click)="nextImage($event)">›</button>
+    </div>
+
+    <div class="modal-info">
+      <h3 class="serif">{{ selectedProject.title }}</h3>
+      <p class="text-light">{{ selectedProject.description }}</p>
+    </div>
+  </div>
+</div>

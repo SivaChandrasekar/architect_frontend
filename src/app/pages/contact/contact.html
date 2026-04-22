@@ -1,0 +1,106 @@
+<div class="contact-page" *ngIf="!loading" @fadeIn>
+
+  <!-- ✍️ HEADER SECTION -->
+  <section class="contact-header section-padding">
+    <div class="container grid-header">
+      <div class="header-left">
+        <span class="gold uppercase small-tracking mb-4 d-block">INQUIRIES & COLLABORATIONS</span>
+        <h1 class="serif luxury-title">Let’s build <br>your <span class="italic">vision</span> <br>together.</h1>
+      </div>
+      <div class="header-right">
+        <p class="description max-w-sm">
+          Our studio specializes in high-end spatial luxury. From private residences to commercial monuments, we
+          translate architectural philosophy into physical form.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📧 MAIN CONTACT CARD SECTION -->
+  <section class="contact-main container mb-20">
+    <div class="contact-card-wrapper">
+
+      <!-- LEFT: DARK FORM -->
+      <div class="form-side">
+        <div class="form-grid">
+          <div class="input-row">
+            <div class="input-group">
+              <label>FIRST NAME</label>
+              <input type="text" [(ngModel)]="formData.firstName" placeholder="JULIAN">
+            </div>
+            <div class="input-group">
+              <label>LAST NAME</label>
+              <input type="text" [(ngModel)]="formData.lastName" placeholder="VANE">
+            </div>
+          </div>
+
+          <div class="input-group full">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" [(ngModel)]="formData.email" placeholder="STUDIO@CLIENT.COM">
+          </div>
+
+          <div class="input-group full">
+            <label>PHONE NUMBER</label>
+            <input type="tel" [(ngModel)]="formData.phone" placeholder="+00 000 000 000">
+          </div>
+
+          <div class="input-group full">
+            <label>COMMENTS / PROJECT SCOPE</label>
+            <textarea [(ngModel)]="formData.comments" placeholder="DESCRIBE YOUR VISION..." rows="4"></textarea>
+          </div>
+
+          <div class="action-btn-container">
+            <button class="send-btn" (click)="submit()" [disabled]="submitting">
+              <span *ngIf="!submitting">SEND MESSAGE</span>
+              <span *ngIf="submitting">SENDING...</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: STUDIO INFO -->
+      <div class="info-side bg-white">
+        <div class="info-content">
+          <h2 class="serif text-4xl mb-6">{{ location?.name || 'The London Studio' }}</h2>
+
+          <div class="address-block mb-12">
+            <p class="uppercase tracking-widest text-xs text-stone-400 mb-2">Location</p>
+            <p class="serif text-stone-600">{{ location?.address }}</p>
+            <p class="serif text-stone-600">{{ location?.city }}, {{ location?.postal_code }}</p>
+            <p class="serif text-stone-600">{{ location?.country }}</p>
+          </div>
+
+          <div class="contact-methods grid-mobile-stack">
+            <div class="method">
+              <span class="gold uppercase tiny mb-2 d-block">Direct Reach</span>
+              <p class="serif text-lg">{{ location?.phone || '+44 207 946 0123' }}</p>
+            </div>
+            <div class="method">
+              <span class="gold uppercase tiny mb-2 d-block">Electronic Mail</span>
+              <p class="serif text-lg">{{ location?.email || 'studio@archmonograph.com' }}</p>
+            </div>
+          </div>
+
+          <div class="studio-photo mt-12">
+            <img src="/uploads/building image.jpg" class="grayscale-hover transition-all" alt="Studio">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🗺️ MAP SECTION -->
+  <section class="map-section section-padding no-bottom">
+    <div class="map-container" data-aos="reveal-up">
+      <iframe *ngIf="location?.mapUrl" width="100%" height="600" frameborder="0" style="border:0;"
+        [src]="location.mapUrl | safeUrl" allowfullscreen></iframe>
+    </div>
+  </section>
+
+</div>
+
+<!-- ⌛ LOADING STATE -->
+<div class="loading-overlay" *ngIf="loading">
+  <div class="loader"></div>
+</div>

@@ -1,5 +1,8 @@
 <div class="dashboard-wrapper">
-  <!-- Mobile Menu Button -->
+  <!-- Version Marker for Verification -->
+  <div id="dashboard-v3-active" style="display:none">ACTIVE_V3_0_1</div>
+
+  <!-- Mobile Toggle -->
   <button class="mobile-toggle" (click)="sidebarOpen = !sidebarOpen">
     <span *ngIf="!sidebarOpen">☰</span>
     <span *ngIf="sidebarOpen">×</span>
@@ -8,119 +11,342 @@
   <!-- Sidebar -->
   <aside class="sidebar" [class.mobile-open]="sidebarOpen">
     <div class="sidebar-header">
-      <h2 class="serif">ADMIN</h2>
-      <p>SJ ARCHITECTS</p>
+      <h2 class="serif gold-text">GOD-MODE</h2>
+      <p>SJ ARCHITECTS & BUILDERS ADMIN</p>
     </div>
     <nav class="sidebar-nav">
-      <button 
-        [class.active]="activeTab === 'sections'" 
-        (click)="activeTab = 'sections'; sidebarOpen = false">
-        Home Sections
-      </button>
-      <button 
-        [class.active]="activeTab === 'location'" 
-        (click)="activeTab = 'location'; sidebarOpen = false">
-        Location Settings
-      </button>
+      <a routerLink="/home" class="view-site-link sidebar-link">
+        <span class="arrow">←</span> VIEW SITE
+      </a>
+      <button [class.active]="activeTab === 'home'" (click)="activeTab = 'home'; sidebarOpen = false">HOME
+        CONTENT</button>
+      <button [class.active]="activeTab === 'projects'"
+        (click)="activeTab = 'projects'; sidebarOpen = false">PORTFOLIO</button>
+      <button [class.active]="activeTab === 'videos'" (click)="activeTab = 'videos'; sidebarOpen = false">VIDEO
+        REELS</button>
+      <button [class.active]="activeTab === 'about'" (click)="activeTab = 'about'; sidebarOpen = false">ABOUT
+        US</button>
+      <button [class.active]="activeTab === 'experiences'"
+        (click)="activeTab = 'experiences'; sidebarOpen = false">EXPERIENCES</button>
+      <button [class.active]="activeTab === 'feedback'" (click)="activeTab = 'feedback'; sidebarOpen = false">CLIENT
+        FEEDBACK</button>
+      <button [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'; sidebarOpen = false">OFFICE
+        PROFILE</button>
+      <button [class.active]="activeTab === 'location'"
+        (click)="activeTab = 'location'; sidebarOpen = false">LOCATION</button>
     </nav>
     <div class="sidebar-footer">
       <button class="logout-btn" (click)="logout()">LOGOUT</button>
     </div>
   </aside>
 
-  <!-- Main Content -->
+  <!-- Main Area -->
   <main class="content">
     <div class="overlay" *ngIf="sidebarOpen" (click)="sidebarOpen = false"></div>
+
     <header class="content-header">
-      <h1 class="serif">{{ activeTab === 'sections' ? 'Home Page Content' : 'Office Location' }}</h1>
-      <div class="status-indicator" [class.visible]="statusMsg">{{ statusMsg }}</div>
+      <h1 class="serif">{{ activeTab | uppercase }}</h1>
     </header>
 
-    <!-- Home Sections Tab -->
-    <div *ngIf="activeTab === 'sections'" class="tab-pane">
-      <div class="section-list">
+    <!-- CONTENT PANES -->
+    <div class="tab-pane">
+
+      <!-- 1. HOME -->
+      <div *ngIf="activeTab === 'home'">
         <div *ngFor="let s of sections" class="admin-card">
-          <div class="card-type">{{ s.section_type | uppercase }} SECTION</div>
-          
+          <div class="card-type">{{ s.section_type | uppercase }}</div>
           <div class="form-grid">
-            <div class="input-group full">
-              <label>Title</label>
-              <input type="text" [(ngModel)]="s.title">
+            <div class="input-group full"><label>Title</label><input [(ngModel)]="s.title"></div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="s.description"></textarea>
             </div>
-            
             <div class="input-group full">
-              <label>Description</label>
-              <textarea [(ngModel)]="s.description"></textarea>
+              <label>Media</label>
+              <div class="upload-control">
+                <img *ngIf="s.image_url" [src]="(s.image_url.startsWith('/uploads') ? api.BASE_URL : '') + s.image_url"
+                  class="thumbnail">
+                <button class="upload-btn" (click)="fH.click()">UPLOAD</button>
+                <input type="file" #fH (change)="onFileSelected($event, s)" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions"><button class="save-btn" (click)="updateSection(s)">SAVE</button></div>
+        </div>
+      </div>
+
+      <!-- 2. PROJECTS (The main event) -->
+      <div *ngIf="activeTab === 'projects'">
+        <div class="admin-card new-card luxe">
+          <h3 class="serif mb-4">Add Project</h3>
+          <div class="form-grid">
+            <div class="input-group full"><label>Title</label><input [(ngModel)]="newProject.title"></div>
+            <div class="input-group">
+              <label>Type</label>
+              <select [(ngModel)]="newProject.project_type">
+                <option value="architecture">Architecture</option>
+                <option value="construction">Construction</option>
+              </select>
+            </div>
+            <div class="input-group"><label>Location</label><input [(ngModel)]="newProject.location"></div>
+            <div class="input-group full">
+              <label>Cover</label>
+              <div class="upload-control">
+                <img *ngIf="newProject.cover_image"
+                  [src]="(newProject.cover_image.startsWith('/uploads') ? api.BASE_URL : '') + newProject.cover_image"
+                  class="thumbnail">
+                <label for="coverNew" class="upload-btn">CHOOSE COVER</label>
+                <input type="file" id="coverNew" (change)="onFileSelected($event, newProject, 'cover_image')" hidden>
+              </div>
+            </div>
+            <div class="input-group full">
+              <label>Sub-Images (Gallery)</label>
+              <div class="gallery-manager">
+                <div class="gallery-grid">
+                  <div *ngFor="let img of newProject.images; let i = index" class="gallery-item">
+                    <img [src]="(img.startsWith('/uploads') ? api.BASE_URL : '') + img">
+                    <button class="remove-img" (click)="removeGalleryImage(newProject, i)">×</button>
+                  </div>
+                </div>
+                <button class="upload-btn small" (click)="gN.click()">+ ADD SUB IMAGE</button>
+                <input type="file" #gN (change)="onFileSelected($event, newProject, 'images')" hidden>
+              </div>
+            </div>
+          </div>
+          <button class="save-btn mt-6" (click)="saveProject(newProject)">CREATE</button>
+        </div>
+
+        <div *ngFor="let p of projects" class="admin-card">
+          <div class="form-grid">
+            <div class="input-group full"><label>Title</label><input [(ngModel)]="p.title"></div>
+            <div class="input-group">
+              <label>Type</label>
+              <select [(ngModel)]="p.project_type">
+                <option value="architecture">Architecture</option>
+                <option value="construction">Construction</option>
+              </select>
+            </div>
+            <div class="input-group"><label>Location</label><input [(ngModel)]="p.location"></div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="p.description"></textarea>
             </div>
 
             <div class="input-group full">
-              <label>Image (Upload from Local or edit URL)</label>
+              <label>Cover Image</label>
               <div class="upload-control">
-                <img *ngIf="s.image_url" [src]="s.image_url.startsWith('/') ? 'http://localhost:8090' + s.image_url : s.image_url" class="thumbnail">
-                <div class="upload-actions">
-                  <input type="text" [(ngModel)]="s.image_url" placeholder="/uploads/..." class="url-input">
-                  <input type="file" #fileInput (change)="onFileSelected($event, s)" hidden accept="image/*,video/mp4">
-                  <button type="button" class="upload-btn" (click)="fileInput.click()" [disabled]="uploadingSectionId === s.id">
-                    {{ uploadingSectionId === s.id ? 'UPLOADING...' : 'UPLOAD NEW FILE' }}
-                  </button>
-                </div>
+                <img *ngIf="p.cover_image"
+                  [src]="(p.cover_image.startsWith('/uploads') ? api.BASE_URL : '') + p.cover_image" class="thumbnail">
+                <label [for]="'coverEdit' + p.id" class="upload-btn">REPLACE COVER</label>
+                <input type="file" [id]="'coverEdit' + p.id" (change)="onFileSelected($event, p, 'cover_image')" hidden>
               </div>
             </div>
 
-            <div class="input-group">
-              <label>Company/Caption Name</label>
-              <input type="text" [(ngModel)]="s.company_name">
+            <div class="input-group full">
+              <label>Gallery (Sub-Images)</label>
+              <div class="gallery-manager">
+                <div class="gallery-grid">
+                  <div *ngFor="let img of p.images; let i = index" class="gallery-item">
+                    <img [src]="(img.startsWith('/uploads') ? api.BASE_URL : '') + img">
+                    <button class="remove-img" (click)="removeGalleryImage(p, i)">×</button>
+                  </div>
+                </div>
+                <button class="upload-btn small" (click)="gE.click()">+ ADD IMAGE</button>
+                <input type="file" #gE (change)="onFileSelected($event, p, 'images')" hidden>
+              </div>
             </div>
           </div>
-
           <div class="card-actions">
-            <button class="save-btn" (click)="updateSection(s)" [disabled]="loading">SAVE CHANGES</button>
+            <button class="save-btn" (click)="saveProject(p)">SAVE</button>
+            <button class="delete-btn"
+              (click)="deleteListItem(api.PROJECT_CRUD, p.id, loadProjects.bind(this))">DELETE</button>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Location Tab -->
-    <div *ngIf="activeTab === 'location'" class="tab-pane">
-      <div class="admin-card location-card">
-        <div class="form-grid">
-          <div class="input-group">
-            <label>Office Name</label>
-            <input type="text" [(ngModel)]="location.name">
+      <!-- 3. VIDEOS -->
+      <div *ngIf="activeTab === 'videos'">
+        <div class="admin-card new-card luxe">
+          <div class="form-grid">
+            <div class="input-group full"><label>Title</label><input [(ngModel)]="newVideo.title"></div>
+            <div class="input-group full"><label>Description</label><textarea
+                [(ngModel)]="newVideo.description"></textarea></div>
+            <div class="input-group full">
+              <label>Video File (.mp4)</label>
+              <div class="upload-control">
+                <span class="url-hint" *ngIf="newVideo.video_url">{{ newVideo.video_url }}</span>
+                <label for="videoNew" class="upload-btn">SELECT VIDEO</label>
+                <input type="file" id="videoNew" (change)="onFileSelected($event, newVideo, 'video_url')" hidden
+                  accept="video/mp4">
+              </div>
+            </div>
           </div>
-          <div class="input-group">
-            <label>Address</label>
-            <input type="text" [(ngModel)]="location.address">
-          </div>
-          <div class="input-group">
-            <label>City</label>
-            <input type="text" [(ngModel)]="location.city">
-          </div>
-          <div class="input-group">
-            <label>Postal Code</label>
-            <input type="text" [(ngModel)]="location.postal_code">
-          </div>
-          <div class="input-group">
-            <label>Latitude</label>
-            <input type="number" [(ngModel)]="location.lat">
-          </div>
-          <div class="input-group">
-            <label>Longitude</label>
-            <input type="number" [(ngModel)]="location.lng">
-          </div>
-          <div class="input-group">
-            <label>Map Zoom</label>
-            <input type="number" [(ngModel)]="location.zoom">
-          </div>
-          <div class="input-group">
-            <label>Marker Tip</label>
-            <input type="text" [(ngModel)]="location.marker_title">
-          </div>
+          <button class="save-btn mt-6" (click)="saveVideo(newVideo)">SAVE</button>
         </div>
-        <div class="card-actions mt-6">
-          <button class="save-btn" (click)="saveLocation()" [disabled]="loading">UPDATE LOCATION</button>
+        <div *ngFor="let v of videos" class="admin-card">
+          <div class="form-grid">
+            <div class="input-group full"><label>Title</label><input [(ngModel)]="v.title"></div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="v.description"></textarea>
+            </div>
+            <div class="input-group full">
+              <label>Video File (.mp4)</label>
+              <div class="upload-control">
+                <span class="url-hint" *ngIf="v.video_url">{{ v.video_url }}</span>
+                <label [for]="'videoEdit' + v.id" class="upload-btn">UPDATE VIDEO</label>
+                <input type="file" [id]="'videoEdit' + v.id" (change)="onFileSelected($event, v, 'video_url')" hidden
+                  accept="video/mp4">
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" (click)="saveVideo(v)">SAVE</button>
+            <button class="delete-btn"
+              (click)="deleteListItem(api.VIDEO_CRUD, v.id, loadVideos.bind(this))">DELETE</button>
+          </div>
         </div>
       </div>
+
+      <!-- 4. ABOUT -->
+      <div *ngIf="activeTab === 'about'">
+        <div class="admin-card luxe">
+          <div class="form-grid">
+            <div class="input-group full"><label>Company/Site Title</label><input [(ngModel)]="about.title"></div>
+            <div class="input-group full"><label>Main Heading</label><input [(ngModel)]="about.heading"></div>
+            <div class="input-group full"><label>About Bio / Description</label><textarea
+                [(ngModel)]="about.description" rows="5"></textarea></div>
+            <div class="input-group full">
+              <label>Main About Image</label>
+              <div class="upload-control">
+                <img *ngIf="about.image" [src]="(about.image.startsWith('/uploads') ? api.BASE_URL : '') + about.image"
+                  class="thumbnail">
+                <button class="upload-btn" (click)="aI.click()">CHANGE IMAGE</button>
+                <input type="file" #aI (change)="onFileSelected($event, about, 'image')" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions mt-6"><button class="save-btn" (click)="saveSingle(api.ABOUT, about, 'Updated')">SAVE
+              ABOUT</button></div>
+        </div>
+      </div>
+
+      <!-- 5. EXPERIENCES -->
+      <div *ngIf="activeTab === 'experiences'">
+        <div class="admin-card new-card luxe">
+          <h3 class="serif mb-4">Add Milestone / Experience</h3>
+          <div class="form-grid">
+            <div class="input-group"><label>Year</label><input [(ngModel)]="newExperience.year" placeholder="e.g. 2024">
+            </div>
+            <div class="input-group"><label>Title</label><input [(ngModel)]="newExperience.title"
+                placeholder="Achievement Name"></div>
+            <div class="input-group">
+              <label>Icon Type</label>
+              <select [(ngModel)]="newExperience.icon">
+                <option value="award">Award (Trophy)</option>
+                <option value="building">Building (Structure)</option>
+                <option value="milestone">Milestone (Flag)</option>
+                <option value="design">Design (Pen)</option>
+              </select>
+            </div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="newExperience.description"
+                placeholder="Brief details about this achievement"></textarea></div>
+          </div>
+          <button class="save-btn mt-6" (click)="saveExperience(newExperience)">ADD TO TIMELINE</button>
+        </div>
+
+        <div *ngFor="let e of experiences" class="admin-card">
+          <div class="form-grid">
+            <div class="input-group"><label>Year</label><input [(ngModel)]="e.year"></div>
+            <div class="input-group"><label>Title</label><input [(ngModel)]="e.title"></div>
+            <div class="input-group">
+              <label>Icon Type</label>
+              <select [(ngModel)]="e.icon">
+                <option value="award">🏆 Award / Prize</option>
+                <option value="building">🏢 Building / Structure</option>
+                <option value="milestone">🚩 Milestone / Achievement</option>
+                <option value="design">✏️ Design / Blueprint</option>
+              </select>
+            </div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="e.description"
+                rows="3"></textarea></div>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" (click)="saveExperience(e)">UPDATE MILESTONE</button>
+            <button class="delete-btn"
+              (click)="deleteListItem(api.EXPERIENCE, e.id, loadExperiences.bind(this))">REMOVE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. FEEDBACK -->
+      <div *ngIf="activeTab === 'feedback'">
+        <div class="admin-card new-card luxe">
+          <div class="form-grid">
+            <div class="input-group"><label>Client</label><input [(ngModel)]="newFeedback.client_name"></div>
+            <div class="input-group"><label>Company</label><input [(ngModel)]="newFeedback.company"></div>
+            <div class="input-group full"><label>Message</label><textarea
+                [(ngModel)]="newFeedback.description"></textarea></div>
+          </div><button class="save-btn mt-6" (click)="saveFeedback(newFeedback)">ADD</button>
+        </div>
+        <div *ngFor="let f of feedbacks" class="admin-card">
+          <div class="form-grid">
+            <div class="input-group"><label>Client Name</label><input [(ngModel)]="f.client_name"></div>
+            <div class="input-group"><label>Company</label><input [(ngModel)]="f.company"></div>
+            <div class="input-group full"><label>Feedback Message</label><textarea [(ngModel)]="f.description"
+                rows="3"></textarea></div>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" (click)="saveFeedback(f)">SAVE CHANGES</button>
+            <button class="delete-btn"
+              (click)='deleteListItem(api.FEEDBACK, f.id, loadFeedbacks.bind(this))'>DELETE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. PROFILE -->
+      <div *ngIf="activeTab === 'profile'">
+        <div class="admin-card luxe">
+          <div class="form-grid">
+            <div class="input-group full"><label>Name / Role Title</label><input [(ngModel)]="profile.title"></div>
+            <div class="input-group full"><label>Short Bio / Philosophy</label><textarea
+                [(ngModel)]="profile.description"></textarea></div>
+            <div class="input-group full">
+              <label>Profile Image</label>
+              <div class="upload-control">
+                <img *ngIf="profile.image"
+                  [src]="(profile.image.startsWith('/uploads') ? api.BASE_URL : '') + profile.image" class="thumbnail">
+                <button class="upload-btn" (click)="pI.click()">CHANGE PHOTO</button>
+                <input type="file" #pI (change)="onFileSelected($event, profile, 'image')" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions mt-6">
+            <button class="save-btn" (click)="saveSingle(api.PROFILE, profile, 'Profile Updated')">SAVE PROFILE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. LOCATION -->
+      <div *ngIf="activeTab === 'location'">
+        <div class="admin-card luxe">
+          <div class="form-grid">
+            <div class="input-group full"><label>Studio Name</label><input [(ngModel)]="location.name"></div>
+            <div class="input-group"><label>City</label><input [(ngModel)]="location.city"></div>
+            <div class="input-group"><label>Address</label><input [(ngModel)]="location.address"></div>
+            <div class="input-group"><label>Postal Code</label><input [(ngModel)]="location.postal_code"></div>
+            <div class="input-group"><label>Country</label><input [(ngModel)]="location.country"></div>
+            <div class="input-group"><label>Phone Number</label><input [(ngModel)]="location.phone"></div>
+            <div class="input-group"><label>Email Address</label><input [(ngModel)]="location.email"></div>
+            <hr class="full-width-hr" style="grid-column: 1 / -1; margin: 1rem 0; opacity: 0.2;">
+            <div class="input-group"><label>Latitude</label><input type="number" [(ngModel)]="location.lat"></div>
+            <div class="input-group"><label>Longitude</label><input type="number" [(ngModel)]="location.lng"></div>
+            <div class="input-group"><label>Map Zoom (1-20)</label><input type="number" [(ngModel)]="location.zoom">
+            </div>
+            <div class="input-group"><label>Marker Title</label><input [(ngModel)]="location.marker_title"></div>
+            <div class="input-group"><label>Marker Color</label><input [(ngModel)]="location.marker_color"></div>
+          </div>
+          <div class="card-actions mt-6">
+            <button class="save-btn" (click)="saveSingle(api.LOCATION, location, 'Office Profile & Map Updated')">UPDATE
+              ALL DETAILS</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </main>
 </div>

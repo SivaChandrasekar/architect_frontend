@@ -1,3 +1,4 @@
+@use 'ngx-toastr/toastr';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root {
@@ -18,7 +19,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   font-family: var(--font-sans);
   color: var(--text-main);
   background-color: var(--white);
@@ -27,7 +29,11 @@ html, body {
   width: 100%;
 }
 
-h1, h2, h3, h4, .serif {
+h1,
+h2,
+h3,
+h4,
+.serif {
   font-family: var(--font-serif);
 }
 
@@ -60,9 +66,48 @@ h1, h2, h3, h4, .serif {
   font-size: 0.8rem;
   cursor: pointer;
   transition: var(--transition);
+
   &:hover {
     background: #b39362;
     transform: translateY(-2px);
     box-shadow: 0 10px 20px rgba(197, 164, 109, 0.2);
+  }
+}
+
+/* Design Utilities */
+.bg-dark {
+  background-color: var(--bg-dark);
+}
+
+.bg-stone {
+  background-color: var(--bg-stone);
+}
+
+.white-text {
+  color: var(--white);
+}
+
+.section-padding {
+  padding: 8rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 4rem 0;
+  }
+}
+
+/* 🔔 Toastr Overrides */
+.toast-container {
+  position: fixed !important;
+  z-index: 999999 !important;
+  pointer-events: none;
+
+  .ngx-toastr {
+    pointer-events: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 1.5rem 2rem 1.5rem 4rem;
+    font-family: var(--font-sans);
   }
 }

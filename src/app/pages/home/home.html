@@ -17,7 +17,8 @@
     <div class="intro-media">
       <p class="description">{{ featureSection?.description || 'Architecture is a visual art, and the buildings speak
         for themselves.' }}</p>
-      <div class="media-preview" [style.backgroundImage]="featureSection?.image_url ? 'url(' + featureSection?.image_url + ')' : 'none'">
+      <div class="media-preview"
+        [style.backgroundImage]="featureSection?.image_url ? 'url(' + featureSection?.image_url + ')' : 'none'">
         <div class="play-indicator">
           <span>Explore Story</span>
         </div>
@@ -43,7 +44,7 @@
     <div class="large-editorial-image" data-aos="reveal-up">
       <img
         [src]="lowSection?.image_url || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop'"
-        alt="Architecture">
+        alt="Architecture" loading="lazy">
       <div class="image-caption mt-4">
         <p class="serif italic">{{ lowSection?.company_name || lowSection?.title }}</p>
       </div>
@@ -59,17 +60,6 @@
       <a routerLink="/portfolio" class="view-all gold">Explore All</a>
     </div>
 
-    <div class="works-grid">
-      @for (project of projects; track project.id; let i = $index) {
-      <div class="work-card" [attr.data-aos]="i % 2 === 0 ? 'fade-right' : 'fade-left'">
-        <div class="card-image" [style.background-image]="'url(' + (project.cover_image || '') + ')'"></div>
-        <div class="card-info">
-          <span class="location">{{ project.location }}</span>
-          <h3 class="serif">{{ project.title }}</h3>
-        </div>
-      </div>
-      }
-    </div>
   </div>
 </section>
 
@@ -99,6 +89,69 @@
   </div>
 </section>
 
+<!-- 🎥 VIDEO REELS (CAROUSEL) -->
+<section class="video-reels section-padding bg-dark white" *ngIf="videos.length > 0">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="serif gold-text">Film & Motion</h2>
+      <a routerLink="/portfolio" class="view-all gold">View All Film</a>
+    </div>
+
+    <div class="carousel-container" data-aos="reveal-up">
+      <div class="video-stage">
+        <video #reelVideo [src]="videos[currentVideoIndex].video_url | safeUrl" autoplay muted loop playsinline
+          class="main-video" (click)="toggleVideo(reelVideo)">
+        </video>
+
+        <div class="video-overlay" [class.hidden]="!reelVideo.paused" (click)="toggleVideo(reelVideo)">
+          <div class="play-btn-circle">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 6v12l10-6L7 6z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="video-info-overlay">
+            <span class="category gold uppercase small">CINE-PROJECT {{ currentVideoIndex + 1 }}</span>
+            <h3 class="serif">{{ videos[currentVideoIndex].title }}</h3>
+          </div>
+        </div>
+
+        <!-- Dedicated Full Screen Button -->
+        <button class="fullscreen-trigger"
+          (click)="openFullScreen(videos[currentVideoIndex]); $event.stopPropagation()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h6v6M9 21H3v-6M21 15v6h-6M3 9V3h6" />
+          </svg>
+          <span>FULL SCREEN</span>
+        </button>
+      </div>
+
+      <div class="carousel-nav-bottom">
+        <button (click)="prevVideo()" class="arrow-btn">‹</button>
+        <div class="nav-dots">
+          <span *ngFor="let v of videos; let i = index" [class.active]="i === currentVideoIndex"
+            (click)="currentVideoIndex = i"></span>
+        </div>
+        <button (click)="nextVideo()" class="arrow-btn">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 📱 FULL SCREEN MOBILE PLAYER (REELS STYLE) -->
+<div class="full-screen-player" *ngIf="isFullScreen" (click)="closeFullScreen()" @fadeIn>
+  <div class="fs-header" [class.hidden]="!fsVideo.paused">
+    <span class="serif title">{{ fullScreenVideo?.title }}</span>
+    <button class="close-fs" (click)="closeFullScreen()">×</button>
+  </div>
+  <div class="fs-content" (click)="$event.stopPropagation()">
+    <video #fsVideo [src]="fullScreenVideo?.video_url | safeUrl" autoplay controls playsinline class="fs-video">
+    </video>
+  </div>
+  <div class="fs-footer" [class.hidden]="!fsVideo.paused">
+    <p>{{ fullScreenVideo?.description }}</p>
+  </div>
+</div>
+
 <!-- 🏢 VISIT THE STUDIO -->
 <section class="studio section-padding">
   <div class="container grid-2">
@@ -114,8 +167,7 @@
     </div>
     <div class="studio-map">
       @if (location) {
-      <iframe width="100%" height="450" frameborder="0" style="border:0;"
-        [src]="location.mapUrl | safeUrl"
+      <iframe width="100%" height="450" frameborder="0" style="border:0;" [src]="location.mapUrl | safeUrl"
         allowfullscreen>
       </iframe>
       }

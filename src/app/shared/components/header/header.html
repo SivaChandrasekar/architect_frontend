@@ -1,5 +1,8 @@
-<header class="header">
-  <a routerLink="/" class="logo">SJ ARCHITECTS</a>
+<header class="header" [class.sticky]="isSticky" [class.about-theme]="isAboutPage">
+  <a routerLink="/" class="logo">
+    SJ ARCHITECTS & BUILDERS
+    <img src="assets/sj architects.jpeg" alt="SJ Logo" class="header-logo">
+  </a>
 
   <nav class="desktop-nav">
     <a routerLink="/home" routerLinkActive="active">Home</a>
