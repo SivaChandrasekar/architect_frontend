@@ -1,8 +1,8 @@
 <app-header *ngIf="showNav"></app-header>
-<main>
-  <router-outlet></router-outlet>
+<main [@fadeAnimation]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
 </main>
 <app-footer *ngIf="showNav"></app-footer>
 
-  <!-- Global Modals -->
-  <app-contact-modal></app-contact-modal>
+<!-- Global Modals -->
+<app-contact-modal></app-contact-modal>

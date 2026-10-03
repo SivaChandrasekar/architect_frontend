@@ -1,9 +1,20 @@
-<section class="hero"
-  [style.backgroundImage]="heroSection?.image_url ? 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(' + heroSection?.image_url + ')' : 'none'">
-  <div class="hero-content container">
-    <h1>{{ heroSection?.title }}</h1>
-    <p>{{ heroSection?.description }}</p>
-    <button class="btn-gold" routerLink="/portfolio">VIEW PROJECTS</button>
+<section class="hero-carousel" *ngIf="heroSlides.length > 0">
+  <div class="hero-slide" *ngFor="let slide of heroSlides; let i = index" [class.active]="i === currentHeroIndex"
+    [style.backgroundImage]="slide.image_url ? 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(' + slide.image_url + ')' : 'none'">
+    <div class="hero-content container">
+      <h1 data-aos="fade-up">{{ slide.title }}</h1>
+      <p data-aos="fade-up" data-aos-delay="200">{{ slide.description }}</p>
+      <button class="btn-gold" routerLink="/portfolio" data-aos="fade-up" data-aos-delay="400">VIEW PROJECTS</button>
+    </div>
+  </div>
+
+  <!-- Carousel Controls -->
+  <button class="carousel-arrow prev" (click)="prevHero(); startHeroTimer()" *ngIf="heroSlides.length > 1">‹</button>
+  <button class="carousel-arrow next" (click)="nextHero(); startHeroTimer()" *ngIf="heroSlides.length > 1">›</button>
+
+  <div class="carousel-dots" *ngIf="heroSlides.length > 1">
+    <span *ngFor="let dot of heroSlides; let idx = index" [class.active]="idx === currentHeroIndex"
+      (click)="currentHeroIndex = idx; startHeroTimer()"></span>
   </div>
 </section>
 
@@ -110,7 +121,7 @@
             </svg>
           </div>
           <div class="video-info-overlay">
-            <span class="category gold uppercase small">CINE-PROJECT {{ currentVideoIndex + 1 }}</span>
+            <span class="category gold uppercase small">Luxury Living Series {{ currentVideoIndex + 1 }}</span>
             <h3 class="serif">{{ videos[currentVideoIndex].title }}</h3>
           </div>
         </div>
@@ -137,18 +148,25 @@
   </div>
 </section>
 
-<!-- 📱 FULL SCREEN MOBILE PLAYER (REELS STYLE) -->
-<div class="full-screen-player" *ngIf="isFullScreen" (click)="closeFullScreen()" @fadeIn>
-  <div class="fs-header" [class.hidden]="!fsVideo.paused">
-    <span class="serif title">{{ fullScreenVideo?.title }}</span>
-    <button class="close-fs" (click)="closeFullScreen()">×</button>
-  </div>
-  <div class="fs-content" (click)="$event.stopPropagation()">
-    <video #fsVideo [src]="fullScreenVideo?.video_url | safeUrl" autoplay controls playsinline class="fs-video">
-    </video>
-  </div>
-  <div class="fs-footer" [class.hidden]="!fsVideo.paused">
-    <p>{{ fullScreenVideo?.description }}</p>
+<!-- 📱 CINEMATIC VIDEO MODAL -->
+<div class="cinematic-modal-overlay" *ngIf="isFullScreen" (click)="closeFullScreen()" @fadeIn>
+  <button class="cinematic-close" (click)="closeFullScreen()">
+    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6L6 18M6 6l12 12"></path>
+    </svg>
+  </button>
+  
+  <div class="cinematic-content" (click)="$event.stopPropagation()">
+    <div class="video-wrapper">
+      <video #fsVideo [src]="fullScreenVideo?.video_url | safeUrl" autoplay controls playsinline class="cinematic-video">
+      </video>
+    </div>
+    
+    <div class="cinematic-info">
+      <h3 class="serif">{{ fullScreenVideo?.title }}</h3>
+      <div class="gold-divider"></div>
+      <p>{{ fullScreenVideo?.description }}</p>
+    </div>
   </div>
 </div>
 
@@ -165,11 +183,11 @@
       </div>
       }
     </div>
-    <div class="studio-map">
+    <div class="studio-map" data-aos="fade-left">
       @if (location) {
-      <iframe width="100%" height="450" frameborder="0" style="border:0;" [src]="location.mapUrl | safeUrl"
-        allowfullscreen>
-      </iframe>
+      <div class="map-wrapper mb-6">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.208628256384!2d78.13917190000001!3d9.916575199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c5a15568a8c5%3A0x773b56971f4a6741!2sSJ%20Architects%20and%20Builders!5e0!3m2!1sen!2sin!4v1777028062362!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
       }
     </div>
   </div>

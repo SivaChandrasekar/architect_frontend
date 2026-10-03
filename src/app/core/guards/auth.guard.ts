@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
  */
 export const authGuard = () => {
   const router = inject(Router);
-  const token = localStorage.getItem('token');
+  const token = sessionStorage.getItem('token');
 
   if (token) {
     return true;
@@ -21,7 +21,7 @@ export const authGuard = () => {
  */
 export const guestGuard = () => {
   const router = inject(Router);
-  const token = localStorage.getItem('token');
+  const token = sessionStorage.getItem('token');
 
   if (!token) {
     return true;

@@ -277,11 +277,27 @@
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
   }
 
-  .upload-actions {
+  .media-actions {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
+    
+    .rotate-btn {
+      background: transparent;
+      border: 1px solid var(--primary-gold, #C5A46D);
+      color: var(--primary-gold, #C5A46D);
+      padding: 0.8rem 1.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      
+      &:hover {
+        background: rgba(197, 164, 109, 0.1);
+      }
+    }
   }
 }
 
@@ -447,6 +463,22 @@
 }
 
 @media (max-width: 991px) {
+  .mobile-toggle {
+    display: block;
+  }
+
+  .overlay {
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .sidebar.mobile-open + .content .overlay {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
   .sidebar {
     position: fixed;
     left: 0;
@@ -460,14 +492,18 @@
   .content {
     margin-left: 0;
     width: 100%;
-    padding-top: 8rem;
+    padding: 7rem 2rem 3rem;
   }
 }
 
 @media (max-width: 768px) {
+  .content {
+    padding: 6rem 1rem 2rem;
+  }
+
   .form-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .form-grid .input-group.full {
@@ -478,24 +514,31 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+    margin-bottom: 2rem;
 
     h1 {
-      font-size: 2.5rem;
+      font-size: 2.2rem;
     }
   }
 
   .admin-card {
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   .upload-control {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
+    align-items: stretch;
+    gap: 1.5rem;
 
     .thumbnail {
       width: 100%;
       height: 200px;
+    }
+
+    .media-actions {
+      button {
+        width: 100%;
+      }
     }
   }
 

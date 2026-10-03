@@ -13,13 +13,15 @@ import { CommonModule } from '@angular/common';
 export class Header {
   menuOpen: boolean = false;
   isSticky: boolean = false;
-  isAboutPage: boolean = false;
+  isSubPage: boolean = false;
 
   constructor(private router: Router) {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: any) => {
-      this.isAboutPage = event.urlAfterRedirects.includes('/about');
+      const url = event.urlAfterRedirects;
+      // It's a sub-page if it's not the home page ("/" or empty)
+      this.isSubPage = url !== '/' && url !== '';
     });
   }
 
@@ -30,5 +32,10 @@ export class Header {
 
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
+    if (this.menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
   }
 }

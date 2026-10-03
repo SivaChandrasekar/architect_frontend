@@ -34,6 +34,8 @@
         PROFILE</button>
       <button [class.active]="activeTab === 'location'"
         (click)="activeTab = 'location'; sidebarOpen = false">LOCATION</button>
+      <button [class.active]="activeTab === 'company-register'"
+        (click)="activeTab = 'company-register'; sidebarOpen = false">FOOTER TEXT</button>
     </nav>
     <div class="sidebar-footer">
       <button class="logout-btn" (click)="logout()">LOGOUT</button>
@@ -53,12 +55,44 @@
 
       <!-- 1. HOME -->
       <div *ngIf="activeTab === 'home'">
+        <div class="admin-card new-card luxe">
+          <h3 class="serif mb-4">Add Home Section / Hero Slide</h3>
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Section Type</label>
+              <select [(ngModel)]="newSection.section_type">
+                <option value="Hero">Hero Slide (Carousel)</option>
+                <option value="Feature">Feature (Middle)</option>
+                <option value="Low">Low (Bottom)</option>
+              </select>
+            </div>
+            <div class="input-group"><label>Title</label><input [(ngModel)]="newSection.title"
+                placeholder="Slide Heading"></div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="newSection.description"
+                placeholder="Slide Subtext"></textarea></div>
+            <div class="input-group full"><label>Company Name (Optional)</label><input [(ngModel)]="newSection.company_name"
+                placeholder="e.g. SJ ARCHITECTS"></div>
+            <div class="input-group full">
+              <label>Background Image</label>
+              <div class="upload-control">
+                <img *ngIf="newSection.image_url"
+                  [src]="(newSection.image_url.startsWith('/uploads') ? api.BASE_URL : '') + newSection.image_url"
+                  class="thumbnail">
+                <button class="upload-btn" (click)="fN.click()">UPLOAD IMAGE</button>
+                <input type="file" #fN (change)="onFileSelected($event, newSection)" hidden>
+              </div>
+            </div>
+          </div>
+          <button class="save-btn mt-6" (click)="saveNewSection()">ADD SECTION</button>
+        </div>
+
         <div *ngFor="let s of sections" class="admin-card">
-          <div class="card-type">{{ s.section_type | uppercase }}</div>
+          <div class="card-type">{{ s.section_type | uppercase }} #{{s.id}}</div>
           <div class="form-grid">
             <div class="input-group full"><label>Title</label><input [(ngModel)]="s.title"></div>
             <div class="input-group full"><label>Description</label><textarea [(ngModel)]="s.description"></textarea>
             </div>
+            <div class="input-group full"><label>Company Name</label><input [(ngModel)]="s.company_name"></div>
             <div class="input-group full">
               <label>Media</label>
               <div class="upload-control">
@@ -69,7 +103,10 @@
               </div>
             </div>
           </div>
-          <div class="card-actions"><button class="save-btn" (click)="updateSection(s)">SAVE</button></div>
+          <div class="card-actions">
+            <button class="save-btn" (click)="updateSection(s)">SAVE</button>
+            <button class="delete-btn" (click)="deleteListItem(api.HOME, s.id, loadSections.bind(this))">DELETE</button>
+          </div>
         </div>
       </div>
 
@@ -87,6 +124,7 @@
               </select>
             </div>
             <div class="input-group"><label>Location</label><input [(ngModel)]="newProject.location"></div>
+            <div class="input-group full"><label>Description</label><textarea [(ngModel)]="newProject.description" placeholder="Project details..."></textarea></div>
             <div class="input-group full">
               <label>Cover</label>
               <div class="upload-control">
@@ -101,13 +139,13 @@
               <label>Sub-Images (Gallery)</label>
               <div class="gallery-manager">
                 <div class="gallery-grid">
-                  <div *ngFor="let img of newProject.images; let i = index" class="gallery-item">
+                  <div *ngFor="let img of newProject.images; let i = index; trackBy: trackByFn" class="gallery-item">
                     <img [src]="(img.startsWith('/uploads') ? api.BASE_URL : '') + img">
                     <button class="remove-img" (click)="removeGalleryImage(newProject, i)">×</button>
                   </div>
                 </div>
                 <button class="upload-btn small" (click)="gN.click()">+ ADD SUB IMAGE</button>
-                <input type="file" #gN (change)="onFileSelected($event, newProject, 'images')" hidden>
+                <input type="file" #gN (change)="onFileSelected($event, newProject, 'images')" hidden multiple>
               </div>
             </div>
           </div>
@@ -142,13 +180,13 @@
               <label>Gallery (Sub-Images)</label>
               <div class="gallery-manager">
                 <div class="gallery-grid">
-                  <div *ngFor="let img of p.images; let i = index" class="gallery-item">
+                  <div *ngFor="let img of p.images; let i = index; trackBy: trackByFn" class="gallery-item">
                     <img [src]="(img.startsWith('/uploads') ? api.BASE_URL : '') + img">
                     <button class="remove-img" (click)="removeGalleryImage(p, i)">×</button>
                   </div>
                 </div>
                 <button class="upload-btn small" (click)="gE.click()">+ ADD IMAGE</button>
-                <input type="file" #gE (change)="onFileSelected($event, p, 'images')" hidden>
+                <input type="file" #gE (change)="onFileSelected($event, p, 'images')" hidden multiple>
               </div>
             </div>
           </div>
@@ -210,12 +248,29 @@
             <div class="input-group full"><label>Main Heading</label><input [(ngModel)]="about.heading"></div>
             <div class="input-group full"><label>About Bio / Description</label><textarea
                 [(ngModel)]="about.description" rows="5"></textarea></div>
+            
+            <hr class="full-width-hr" style="grid-column: 1 / -1; margin: 2rem 0; opacity: 0.1;">
+            <h4 class="serif full" style="grid-column: 1 / -1; color: var(--primary-gold);">Section: Craft & Detail</h4>
+            
+            <div class="input-group"><label>Craft Title Tag</label><input [(ngModel)]="about.craft_title" placeholder="e.g. Detail & Craft"></div>
+            <div class="input-group"><label>Craft Main Heading</label><input [(ngModel)]="about.craft_heading" placeholder="e.g. Precision in Every Centimeter."></div>
+            
+            <div class="input-group full"><label>Feature 1: Title</label><input [(ngModel)]="about.craft_f1_title"></div>
+            <div class="input-group full"><label>Feature 1: Description</label><textarea [(ngModel)]="about.craft_f1_desc"></textarea></div>
+            
+            <div class="input-group full"><label>Feature 2: Title</label><input [(ngModel)]="about.craft_f2_title"></div>
+            <div class="input-group full"><label>Feature 2: Description</label><textarea [(ngModel)]="about.craft_f2_desc"></textarea></div>
+
             <div class="input-group full">
               <label>Main About Image</label>
               <div class="upload-control">
                 <img *ngIf="about.image" [src]="(about.image.startsWith('/uploads') ? api.BASE_URL : '') + about.image"
+                  [style.transform]="getRotationStyle(about.image)"
                   class="thumbnail">
-                <button class="upload-btn" (click)="aI.click()">CHANGE IMAGE</button>
+                <div class="media-actions">
+                  <button class="upload-btn" (click)="aI.click()">CHANGE IMAGE</button>
+                  <button class="rotate-btn" (click)="cycleRotation(about, 'image')">ROTATE 🔄</button>
+                </div>
                 <input type="file" #aI (change)="onFileSelected($event, about, 'image')" hidden>
               </div>
             </div>
@@ -309,8 +364,13 @@
               <label>Profile Image</label>
               <div class="upload-control">
                 <img *ngIf="profile.image"
-                  [src]="(profile.image.startsWith('/uploads') ? api.BASE_URL : '') + profile.image" class="thumbnail">
-                <button class="upload-btn" (click)="pI.click()">CHANGE PHOTO</button>
+                  [src]="(profile.image.startsWith('/uploads') ? api.BASE_URL : '') + profile.image" 
+                  [style.transform]="getRotationStyle(profile.image)"
+                  class="thumbnail">
+                <div class="media-actions">
+                  <button class="upload-btn" (click)="pI.click()">CHANGE PHOTO</button>
+                  <button class="rotate-btn" (click)="cycleRotation(profile, 'image')">ROTATE 🔄</button>
+                </div>
                 <input type="file" #pI (change)="onFileSelected($event, profile, 'image')" hidden>
               </div>
             </div>
@@ -343,6 +403,22 @@
           <div class="card-actions mt-6">
             <button class="save-btn" (click)="saveSingle(api.LOCATION, location, 'Office Profile & Map Updated')">UPDATE
               ALL DETAILS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. COMPANY REGISTER / FOOTER TEXT -->
+      <div *ngIf="activeTab === 'company-register'">
+        <div class="admin-card luxe">
+          <h3 class="serif mb-4">Update Footer Copyright Text</h3>
+          <div class="form-grid">
+            <div class="input-group full">
+              <label>Footer Text</label>
+              <input [(ngModel)]="companyRegister.title" placeholder="e.g. © 2024 THE CURATED CANVAS. ALL RIGHTS RESERVED.">
+            </div>
+          </div>
+          <div class="card-actions mt-6">
+            <button class="save-btn" (click)="saveSingle(api.COMPANY_REGISTER, companyRegister, 'Footer text updated!')">SAVE CHANGES</button>
           </div>
         </div>
       </div>

@@ -8,29 +8,29 @@ import { ContactService } from '../../core/services/contact.service';
 
 import { SafeUrlPipe } from '../../shared/pipes/safe-url.pipe';
 
+import { trigger, transition, style, animate } from '@angular/animations';
+
 @Component({
   selector: 'app-portfolio',
   standalone: true,
   imports: [CommonModule, RouterModule, SafeUrlPipe],
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.scss',
+  animations: [
+    trigger('fadeIn', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('400ms ease-out', style({ opacity: 1 }))
+      ]),
+      transition(':leave', [
+        animate('300ms ease-in', style({ opacity: 0 }))
+      ])
+    ])
+  ]
 })
 export class Portfolio implements OnInit, OnDestroy {
   projects: any[] = [];
-  feedbacks: any[] = [
-    {
-      id: 3,
-      client_name: "Priya Sundar",
-      description: "Professional and creative. The team at SJ Architects is top-notch.",
-      company: "Tech Innovators"
-    },
-    {
-      id: 2,
-      client_name: "Arun Kumar",
-      description: "Absolutely stunning designs. They turned our vision into reality with incredible detail.",
-      company: "Global Corp India"
-    }
-  ];
+  feedbacks: any[] = [];
   videos: any[] = [];
   
   activeFilter: 'architecture' | 'construction' = 'architecture';
@@ -57,6 +57,7 @@ export class Portfolio implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadProjects();
     this.loadVideos();
+    this.loadFeedbacks(); // 👈 Added this
     this.startAutoplay();
   }
 
@@ -89,6 +90,16 @@ export class Portfolio implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => console.error("Videos Fetch Failed:", err)
+    });
+  }
+
+  loadFeedbacks() {
+    this.data.get(this.api.FEEDBACKS).subscribe({
+      next: (res: any) => {
+        this.feedbacks = res as any[];
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error("Feedbacks Fetch Failed:", err)
     });
   }
 

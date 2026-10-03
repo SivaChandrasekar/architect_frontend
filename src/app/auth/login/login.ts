@@ -40,13 +40,17 @@ export class Login {
 
     this.data.post(this.api.LOGIN, payload).subscribe({
       next: (res: any) => {
-        localStorage.setItem('token', res.token);
-        localStorage.setItem('role', res.role);
+        sessionStorage.setItem('token', res.token);
+        sessionStorage.setItem('role', res.role);
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
         this.loading = false;
-        this.error = 'Invalid credentials. Please try again.';
+        if (err.status === 401) {
+          this.error = 'Invalid credentials. Please try again.';
+        } else {
+          this.error = 'An error occurred. Please try again later.';
+        }
       }
     });
   }

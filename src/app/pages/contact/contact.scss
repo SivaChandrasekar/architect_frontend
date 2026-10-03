@@ -175,10 +175,6 @@
   .grid-header {
     grid-template-columns: 1fr;
     gap: 2rem;
-
-    .header-right {
-      order: -1;
-    }
   }
 
   .contact-card-wrapper {
@@ -194,11 +190,20 @@
       margin: 0;
     }
   }
+
+  .map-container {
+    width: calc(100% - 4rem);
+    border-radius: 4px;
+  }
 }
 
 @media (max-width: 600px) {
   .form-side .input-row {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .map-container {
+    width: calc(100% - 2rem);
   }
 }

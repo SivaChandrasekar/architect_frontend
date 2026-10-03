@@ -6,12 +6,25 @@ import { ApiConfig } from '../../core/services/api-config';
 import { DataService } from '../../core/services/data-service';
 import { ContactService } from '../../core/services/contact.service';
 
+import { trigger, transition, style, animate } from '@angular/animations';
+
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [CommonModule, SafeUrlPipe, RouterLink],
   templateUrl: './home.html',
-  styleUrls: ['./home.scss']
+  styleUrls: ['./home.scss'],
+  animations: [
+    trigger('fadeIn', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('400ms ease-out', style({ opacity: 1 }))
+      ]),
+      transition(':leave', [
+        animate('300ms ease-in', style({ opacity: 0 }))
+      ])
+    ])
+  ]
 })
 export class Home implements OnInit {
   homeData: any[] = [];
@@ -20,7 +33,11 @@ export class Home implements OnInit {
   videos: any[] = [];
   location: any = null;
 
-  heroSection: any;
+  heroSlides: any[] = [];
+  currentHeroIndex: number = 0;
+  heroInterval: any;
+
+  // Feature & Low sections
   featureSection: any;
   lowSection: any;
 
@@ -46,14 +63,44 @@ export class Home implements OnInit {
     this.loadFeedbacks();
     this.loadVideos();
     this.loadLocation();
+    this.startHeroTimer();
+  }
+
+  ngOnDestroy(): void {
+    this.stopHeroTimer();
+  }
+
+  startHeroTimer() {
+    this.stopHeroTimer();
+    this.heroInterval = setInterval(() => {
+      this.nextHero();
+    }, 5000);
+  }
+
+  stopHeroTimer() {
+    if (this.heroInterval) clearInterval(this.heroInterval);
+  }
+
+  nextHero() {
+    if (this.heroSlides.length > 0) {
+      this.currentHeroIndex = (this.currentHeroIndex + 1) % this.heroSlides.length;
+      this.cdr.detectChanges();
+    }
+  }
+
+  prevHero() {
+    if (this.heroSlides.length > 0) {
+      this.currentHeroIndex = (this.currentHeroIndex - 1 + this.heroSlides.length) % this.heroSlides.length;
+      this.cdr.detectChanges();
+    }
   }
 
   processHomeData(res: any[]) {
-    if (!Array.isArray(res) || res.length === 0) {
+    if (!Array.isArray(res)) {
       console.warn("Home Data is empty or invalid format.");
       return;
     }
-    
+
     this.homeData = res.map((item: any) => {
       const newItem = { ...item };
       if (newItem.image_url && newItem.image_url.startsWith('/uploads')) {
@@ -62,11 +109,21 @@ export class Home implements OnInit {
       return newItem;
     });
 
-    // Strategy: Priority lookup for section types
-    this.heroSection = this.homeData.find(x => ['Hero', 'top', 'hero'].includes(x.section_type)) || this.homeData[0];
-    this.featureSection = this.homeData.find(x => ['Feature', 'middle', 'feature'].includes(x.section_type)) || this.homeData[1];
-    this.lowSection = this.homeData.find(x => ['low', 'bottom', 'Low'].includes(x.section_type)) || this.homeData[2];
-    
+    // Extract all Hero slides (Case-insensitive & trimmed)
+    this.heroSlides = this.homeData.filter(x =>
+      x.section_type && ['hero', 'top'].includes(x.section_type.toLowerCase().trim())
+    );
+
+    // Fallback if no hero sections found, but data exists
+    if (this.heroSlides.length === 0 && this.homeData.length > 0) {
+      // If we can't find a "Hero" type, try to find ANY section with an image to show
+      const fallback = this.homeData.find(x => x.image_url) || this.homeData[0];
+      this.heroSlides = [fallback];
+    }
+
+    this.featureSection = this.homeData.find(x => x.section_type && ['feature', 'middle'].includes(x.section_type.toLowerCase().trim())) || this.homeData[1];
+    this.lowSection = this.homeData.find(x => x.section_type && ['low', 'bottom'].includes(x.section_type.toLowerCase().trim())) || this.homeData[2];
+
     this.cdr.detectChanges();
   }
 
@@ -104,10 +161,10 @@ export class Home implements OnInit {
         try {
           this.projects = JSON.parse(cached).slice(0, 4);
           this.cdr.detectChanges();
-        } catch (e) {}
+        } catch (e) { }
       }
     }
-    
+
     this.data.get(this.api.PROJECT).subscribe({
       next: (res: any) => {
         if (typeof window !== 'undefined' && res) {
@@ -130,7 +187,7 @@ export class Home implements OnInit {
         try {
           this.feedbacks = JSON.parse(cached);
           this.cdr.detectChanges();
-        } catch (e) {}
+        } catch (e) { }
       }
     }
 
@@ -153,7 +210,7 @@ export class Home implements OnInit {
         try {
           const loc = JSON.parse(cached);
           this.processLocation(loc);
-        } catch (e) {}
+        } catch (e) { }
       }
     }
 
@@ -174,9 +231,30 @@ export class Home implements OnInit {
   private processLocation(loc: any) {
     if (!loc) return;
     const addressStr = `${loc.address || ''} ${loc.city || ''} ${loc.postal_code || ''} ${loc.country || ''}`.trim();
-    const query = addressStr || "AJ cycle Mart, 14a, Konditholu Main St, Kamarajar Salai, Madurai, Tamil Nadu 625009, India";
-    
-    loc.mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${loc.zoom || 15}&output=embed`;
+
+    // Use name + address for the query, but ensure coordinates are used for centering if available
+    const studioName = loc.name || 'SJ ARCHITECTS & BUILDERS';
+    const lat = loc.lat || loc.Lat || 0;
+    const lng = loc.lng || loc.Lng || 0;
+
+    if (studioName.toUpperCase().includes('SJ ARCHITECTS')) {
+      // Use the absolute, exact Google Maps Embed pb= string for S.J Architects and Builders
+      // This is the only 100% reliable way to force the exact Place Card to load without an API key
+      loc.mapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.208628256384!2d78.13917190000001!3d9.916575199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c5a15568a8c5%3A0x773b56971f4a6741!2sSJ%20Architects%20and%20Builders!5e0!3m2!1sen!2sin!4v1777028062362!5m2!1sen!2sin";
+    } else {
+      let query = '';
+      if (lat && lng) {
+        query = `${lat},${lng} (${studioName})`;
+      } else {
+        query = `${studioName}, ${addressStr}`;
+      }
+      loc.mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=18&output=embed`;
+    }
+
+    // Ensure coordinates are visible for debugging
+    loc.lat = lat;
+    loc.lng = lng;
+
     this.location = loc;
     this.cdr.detectChanges();
   }
@@ -213,12 +291,18 @@ export class Home implements OnInit {
   openFullScreen(video: any) {
     this.fullScreenVideo = video;
     this.isFullScreen = true;
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = 'hidden';
+    }
     this.cdr.detectChanges();
   }
 
   closeFullScreen() {
     this.isFullScreen = false;
     this.fullScreenVideo = null;
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = 'auto';
+    }
     this.cdr.detectChanges();
   }
 
@@ -230,4 +314,4 @@ export class Home implements OnInit {
     }
     this.cdr.detectChanges();
   }
-}
+}

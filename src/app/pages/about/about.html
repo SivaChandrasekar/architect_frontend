@@ -51,10 +51,10 @@
       <div class="timeline">
         <div class="timeline-item" *ngFor="let item of experiences; let i = index" data-aos="fade-up"
           [attr.data-aos-delay]="i * 100">
-          <div class="year-col serif">{{ item.year }}</div>
+          <div class="experience-year year-col serif">{{ item.year }}</div>
           <div class="info-col">
-            <h3 class="serif mb-2">{{ item.title }}</h3>
-            <p class="text-light">{{ item.description }}</p>
+            <h3 class="experience-title serif mb-2">{{ item.title }}</h3>
+            <p class="--bg-dark">{{ item.description }}</p>
           </div>
           <div class="icon-col">
             <div class="milestone-icon" [ngSwitch]="item.icon">
@@ -84,10 +84,11 @@
   <section class="big-quote-section section-padding">
     <div class="container text-center" data-aos="zoom-in">
       <h2 class="serif display-2 max-w-4xl mx-auto italic">
-        "The Monograph team doesn't just build structures; they curate experiences. Our home feels like a living,
-        breathing piece of art."
+        “Every detail reflects thoughtful design and precision. What we received is not just a house, but a space we’re
+        proud to call home.”
       </h2>
-      <span class="gold uppercase small tracking-widest mt-10 d-block">— ELIAS THORNE, PRINCIPAL</span>
+      <span class="gold uppercase small tracking-widest mt-10 d-block">— J. Shafathullah, SJ Architects &
+        Builders</span>
     </div>
   </section>
 
@@ -96,17 +97,17 @@
     <div class="grid-2 align-center no-gap">
       <div class="craft-info section-padding">
         <div class="content-wrapper" data-aos="fade-right">
-          <span class="gold uppercase small mb-2 d-block">Detail & Craft</span>
-          <h2 class="serif h1">Precision in Every <br>Centimeter.</h2>
+          <span class="gold uppercase small mb-2 d-block">{{ about?.craft_title || 'Detail & Craft' }}</span>
+          <h2 class="serif h1">{{ about?.craft_heading || 'Precision in Every Centimeter.' }}</h2>
 
           <div class="feature-item mb-8" data-aos="fade-up" data-aos-delay="100">
             <div class="icon-box"><svg viewBox="0 0 24 24">
                 <path d="M12 3L4 9v12h16V9l-8-6z" fill="var(--primary-gold)" />
               </svg></div>
             <div class="feature-text">
-              <h4 class="uppercase tracking-widest mb-2">Sustainable Sourcing</h4>
-              <p class="text-description">We prioritize local, reclaimed materials that tell a story of their origin
-                while minimizing carbon footprint.</p>
+              <h4 class="uppercase tracking-widest mb-2">{{ about?.craft_f1_title || 'Sustainable Sourcing' }}</h4>
+              <p class="text-description">{{ about?.craft_f1_desc || 'We prioritize local, reclaimed materials that tell
+                a story of their origin while minimizing carbon footprint.' }}</p>
             </div>
           </div>
 
@@ -115,17 +116,18 @@
                 <circle cx="12" cy="12" r="5" fill="var(--primary-gold)" />
               </svg></div>
             <div class="feature-text">
-              <h4 class="uppercase tracking-widest mb-2">Lighting Analysis</h4>
-              <p class="text-description">Every window placement is calculated to maximize natural light based on the
-                sun’s seasonal path.</p>
+              <h4 class="uppercase tracking-widest mb-2">{{ about?.craft_f2_title || 'Lighting Analysis' }}</h4>
+              <p class="text-description">{{ about?.craft_f2_desc || 'Every window placement is calculated to maximize
+                natural light based on the sun’s seasonal path.' }}</p>
             </div>
           </div>
         </div>
       </div>
       <div class="profile-media" data-aos="reveal-left">
-        <img [src]="getImgUrl(profile?.image || '/uploads/one_man.jpg')" class="lead-photo">
+        <img [src]="getImgUrl(profile?.image || '/uploads/one_man.jpg')"
+          [style.transform]="getRotation(profile?.image || '')" class="lead-photo">
         <div class="profile-tag">
-          <span class="serif">{{ profile?.title || 'Principal / Elias Thorne' }}</span>
+          <span class="serif">{{ profile?.title || 'J Shafathullah' }}</span>
         </div>
       </div>
     </div>

@@ -119,7 +119,6 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 5rem;
-  border-bottom: 1px solid #eee;
   padding-bottom: 2rem;
 
   h2 {
@@ -333,7 +332,7 @@
           line-height: 1.5;
           color: var(--text-main);
           margin-bottom: 2.5rem;
-          font-style: italic;
+          font-style: oblique;
           position: relative;
           z-index: 1;
         }
@@ -404,7 +403,8 @@
             background: #ddd;
             cursor: pointer;
             transition: var(--transition);
-            border: 6px solid transparent; /* Increases hit area */
+            border: 6px solid transparent;
+            /* Increases hit area */
             background-clip: padding-box;
             box-sizing: content-box;
 
@@ -480,21 +480,164 @@
   }
 }
 
-/* 🖼️ MODAL CAROUSEL */
+/* 🖼️ REDESIGNED MODAL CAROUSEL */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(10px);
-  z-index: 3000;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(15px);
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4rem;
-  animation: fadeIn 0.4s ease;
+  padding: 2rem;
+  animation: fadeInModal 0.4s ease;
+
+  .modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: -1rem;
+    right: 0;
+    background: none;
+    border: none;
+    font-size: 3.5rem;
+    color: #fff;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0.7;
+    transition: all 0.3s;
+
+    &:hover {
+      opacity: 1;
+      transform: rotate(90deg);
+      color: var(--primary-gold);
+    }
+  }
+
+  .modal-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 4rem;
+    height: 100%;
+    align-items: center;
+  }
+
+  .carousel-stage {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .slide-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--primary-gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.3rem;
+      font-weight: 600;
+    }
+
+    .image-box {
+      position: relative;
+      width: 100%;
+      height: 80%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .slide-img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+      }
+
+      .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+        z-index: 10;
+
+        &.prev {
+          left: -30px;
+        }
+
+        &.next {
+          right: -30px;
+        }
+
+        &:hover {
+          background: var(--primary-gold);
+          border-color: var(--primary-gold);
+          transform: translateY(-50%) scale(1.1);
+        }
+      }
+    }
+  }
+
+  .modal-info {
+    color: #fff;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .info-content {
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 3rem;
+    }
+
+    h3 {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    .gold-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--primary-gold);
+      margin: 2rem 0;
+    }
+
+    .description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #aaa;
+      max-width: 350px;
+    }
+
+    .small-tag {
+      letter-spacing: 0.2rem;
+      color: var(--primary-gold);
+    }
+  }
 }
 
-@keyframes fadeIn {
+@keyframes fadeInModal {
   from {
     opacity: 0;
   }
@@ -504,218 +647,147 @@
   }
 }
 
-.modal-content {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
+/* 📱 RESPONSIVE MODAL */
+@media (max-width: 991px) {
+  .modal-overlay {
+    padding: 1rem;
 
-  .close-btn {
-    position: fixed;
-    top: 3rem;
-    right: 3rem;
-    background: none;
-    border: none;
-    font-size: 3rem;
-    color: #333;
-    cursor: pointer;
-    transition: var(--transition);
-
-    &:hover {
-      color: var(--primary-gold);
+    .modal-inner {
+      height: 100vh;
+      justify-content: flex-start;
+      padding-top: 5rem;
     }
-  }
 
-  .carousel-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 3rem;
+    .close-btn {
+      top: 1rem;
+      right: 1rem;
+      font-size: 2.5rem;
+    }
 
-    .nav-btn {
-      background: none;
-      border: 1px solid #ddd;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      font-size: 2rem;
-      cursor: pointer;
-      transition: var(--transition);
-
-      &:hover {
-        background: #333;
-        color: #fff;
-        border-color: #333;
-      }
+    .modal-layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      overflow-y: auto;
+      height: auto;
+      display: block; // Fallback for older grid
     }
 
     .carousel-stage {
-      flex: 1;
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #f5f5f5;
+      height: 45vh;
+      margin-bottom: 2rem;
 
-      .slide-indicator {
-        position: absolute;
-        top: 2rem;
-        right: 2rem;
-        font-size: 0.8rem;
-        letter-spacing: 0.2rem;
-        color: #999;
-        background: #fff;
-        padding: 0.5rem 1rem;
-      }
-
-      .slide-img {
-        width: 100%;
+      .image-box {
         height: 100%;
-        object-fit: contain;
-      }
-    }
-  }
 
-  .modal-info {
-    margin-top: 3rem;
-    text-align: center;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
+        .nav-btn {
+          width: 45px;
+          height: 45px;
 
-    h3 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-    }
+          &.prev {
+            left: 0;
+          }
 
-    p {
-      font-size: 1rem;
-      line-height: 1.8;
-    }
-  }
-}
-
-/* 📱 RESPONSIVE */
-@media (max-width: 1200px) {
-  .editorial-header .luxury-title {
-    font-size: 4.5rem;
-  }
-
-  .editorial-grid {
-    gap: 3rem;
-  }
-}
-
-@media (max-width: 991px) {
-  .editorial-header {
-    text-align: center;
-    .header-flex {
-      flex-direction: column;
-      align-items: center;
-    }
-  }
-
-  .editorial-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    margin-top: 0 !important;
-    margin-bottom: 4rem;
-  }
-
-  .client-testimonials .testimonial-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-
-    .testimonial-header {
-      text-align: center;
-      h2 {
-        font-size: 2.5rem;
-      }
-      .gold-line {
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
-
-    .testimonial-container {
-      text-align: center;
-
-      .feedback-item {
-        .client-info {
-          flex-direction: column;
-          align-items: center;
-          gap: 0.5rem;
-
-          .dash {
-            display: none;
+          &.next {
+            right: 0;
           }
         }
       }
     }
 
-    .testimonial-container .feedback-item p {
-      font-size: 1.4rem;
-    }
-  }
-}
+    .modal-info {
+      padding: 0 1.5rem 4rem;
 
-@media (max-width: 768px) {
-  .grid-header {
-    text-align: center;
-    flex-direction: column;
-    align-items: center !important;
-    gap: 1.5rem;
-    
-    .filter-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 100%;
-      gap: 1rem;
+      .info-content {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-left: 0;
+        padding-top: 2rem;
+        text-align: center;
+      }
 
-      button {
-        font-size: 0.7rem;
-        letter-spacing: 0.1rem;
+      h3 {
+        font-size: 2rem;
+      }
+
+      .gold-divider {
+        margin: 1.5rem auto;
+      }
+
+      .description {
+        max-width: 100%;
       }
     }
   }
 }
 
+/* 📱 RESPONSIVE LAYOUT FIXES FOR MOBILE */
 @media (max-width: 768px) {
-  .editorial-header .luxury-title {
-    font-size: 3.5rem;
+  .editorial-header {
+    padding-top: 8rem;
+    padding-bottom: 3rem;
+
+    .header-flex {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+    }
   }
 
-  .video-hero-section .video-container .video-overlay .video-title {
-    left: 1.5rem;
-    bottom: 1.5rem;
-  }
+  .video-hero-section {
+    margin-bottom: 4rem;
 
-  .video-hero-section .video-container .video-overlay .video-title h2 {
-    font-size: 1.5rem;
+    .video-container {
+      .video-overlay {
+        .video-title {
+          bottom: 2rem;
+          left: 1.5rem;
+
+          h2 {
+            font-size: 1.8rem;
+          }
+        }
+      }
+    }
   }
 
   .grid-header {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 1.5rem;
-    margin-bottom: 3rem;
   }
 
-  .final-cta .cta-large {
-    font-size: 3rem;
+  .editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+
+    .project-card {
+      &.small-high {
+        margin-top: 0;
+      }
+    }
   }
 
-  .modal-overlay {
-    padding: 1.5rem;
-  }
+  .client-testimonials {
+    margin-top: 4rem;
+    padding: 5rem 0;
 
-  .modal-content .carousel-container {
-    gap: 1rem;
-  }
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+      gap: 4rem;
 
-  .modal-content .carousel-container .nav-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
+      .testimonial-container {
+        .feedback-item {
+          .quote-mark {
+            top: -2.5rem;
+            left: -1rem;
+            font-size: 6rem;
+          }
+
+          p {
+            font-size: 1.25rem;
+          }
+        }
+      }
+    }
   }
 }

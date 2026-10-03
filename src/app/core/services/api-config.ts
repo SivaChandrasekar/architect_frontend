@@ -22,4 +22,5 @@ export class ApiConfig {
   LOGIN = `${this.BASE_URL}/login`;
   UPLOAD = `${this.BASE_URL}/upload`;
   CONTACT = `${this.BASE_URL}/contact`;
+  COMPANY_REGISTER = `${this.BASE_URL}/company-register`;
 }

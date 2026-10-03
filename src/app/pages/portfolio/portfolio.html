@@ -128,24 +128,31 @@
 </section>
 
 <!-- 🖼️ PROJECT MODAL CAROUSEL -->
-<div class="modal-overlay" *ngIf="selectedProject" (click)="closeModal()">
-  <div class="modal-content" (click)="$event.stopPropagation()">
+<div class="modal-overlay" *ngIf="selectedProject" (click)="closeModal()" @fadeIn>
+  <div class="modal-inner" (click)="$event.stopPropagation()">
     <button class="close-btn" (click)="closeModal()">×</button>
 
-    <div class="carousel-container">
-      <button class="nav-btn prev" (click)="prevImage($event)">‹</button>
-
+    <div class="modal-layout">
+      <!-- Image Stage -->
       <div class="carousel-stage">
-        <div class="slide-indicator">{{ currentImgIndex + 1 }} / {{ selectedProject.images?.length }}</div>
-        <img [src]="selectedProject.images[currentImgIndex]" class="slide-img">
+        <div class="slide-indicator">{{ currentImgIndex + 1 }} / {{ selectedProject.images?.length || 1 }}</div>
+        
+        <div class="image-box">
+          <button class="nav-btn prev" (click)="prevImage($event)">‹</button>
+          <img [src]="(selectedProject.images && selectedProject.images.length > 0) ? selectedProject.images[currentImgIndex] : selectedProject.cover_image" class="slide-img">
+          <button class="nav-btn next" (click)="nextImage($event)">›</button>
+        </div>
       </div>
 
-      <button class="nav-btn next" (click)="nextImage($event)">›</button>
-    </div>
-
-    <div class="modal-info">
-      <h3 class="serif">{{ selectedProject.title }}</h3>
-      <p class="text-light">{{ selectedProject.description }}</p>
+      <!-- Text Info -->
+      <div class="modal-info">
+        <div class="info-content" data-aos="fade-up">
+          <span class="gold uppercase small-tag mb-2 d-block">{{ selectedProject.location }}</span>
+          <h3 class="serif">{{ selectedProject.title }}</h3>
+          <div class="gold-divider"></div>
+          <p class="description">{{ selectedProject.description || 'No description provided for this project.' }}</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>

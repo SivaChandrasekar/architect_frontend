@@ -60,14 +60,23 @@ export class About implements OnInit {
 
     // Fetch Experiences
     this.data.get(this.api.EXPERIENCES).subscribe({
-        next: (res) => { this.experiences = res as any[]; this.checkLoading(); },
+        next: (res) => { 
+            this.experiences = res as any[]; 
+            this.checkLoading(); 
+            this.cdr.detectChanges(); 
+            
+            // 🚀 Force AOS refresh so new items appear
+            setTimeout(() => {
+                if ((window as any).AOS) (window as any).AOS.refresh();
+            }, 500);
+        },
         error: () => { this.checkLoading(); }
     });
   }
 
   private checkLoading() {
-    // Only stop loading if we have the primary 'about' data or if there's an error (handled by timeouts/errors)
-    if (this.about !== null) {
+    // Wait for all critical data to be present
+    if (this.about !== null && this.profile !== null && this.experiences.length > 0) {
         this.loading = false;
         this.cdr.detectChanges();
     }
@@ -78,12 +87,23 @@ export class About implements OnInit {
     
     // Normalize path
     let p = path;
-    if (p.startsWith('uploads/')) p = '/' + p;
+    // Strip fragment for the actual URL request
+    const cleanPath = p.split('#')[0];
+    if (cleanPath.startsWith('uploads/')) p = '/' + cleanPath;
+    else p = cleanPath;
     
     if (p.startsWith('/uploads')) {
         const fullUrl = this.api.BASE_URL + p;
         return `${fullUrl}?t=${this.cacheBust}`;
     }
     return p;
+  }
+
+  getRotation(path: string): string {
+    if (!path) return 'none';
+    if (path.includes('#rot90')) return 'rotate(90deg)';
+    if (path.includes('#rot180')) return 'rotate(180deg)';
+    if (path.includes('#rot270')) return 'rotate(270deg)';
+    return 'none';
   }
 }
