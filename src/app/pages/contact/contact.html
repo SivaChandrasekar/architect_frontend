@@ -20,45 +20,7 @@
   <section class="contact-main container mb-20">
     <div class="contact-card-wrapper">
 
-      <!-- LEFT: DARK FORM -->
-      <div class="form-side">
-        <div class="form-grid">
-          <div class="input-row">
-            <div class="input-group">
-              <label>FIRST NAME</label>
-              <input type="text" [(ngModel)]="formData.firstName" placeholder="JULIAN">
-            </div>
-            <div class="input-group">
-              <label>LAST NAME</label>
-              <input type="text" [(ngModel)]="formData.lastName" placeholder="VANE">
-            </div>
-          </div>
-
-          <div class="input-group full">
-            <label>EMAIL ADDRESS</label>
-            <input type="email" [(ngModel)]="formData.email" placeholder="STUDIO@CLIENT.COM">
-          </div>
-
-          <div class="input-group full">
-            <label>PHONE NUMBER</label>
-            <input type="tel" [(ngModel)]="formData.phone" placeholder="+00 000 000 000">
-          </div>
-
-          <div class="input-group full">
-            <label>COMMENTS / PROJECT SCOPE</label>
-            <textarea [(ngModel)]="formData.comments" placeholder="DESCRIBE YOUR VISION..." rows="4"></textarea>
-          </div>
-
-          <div class="action-btn-container">
-            <button class="send-btn" (click)="submit()" [disabled]="submitting">
-              <span *ngIf="!submitting">SEND MESSAGE</span>
-              <span *ngIf="submitting">SENDING...</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: STUDIO INFO -->
+      <!-- STUDIO INFO -->
       <div class="info-side bg-white">
         <div class="info-content">
           <h2 class="serif text-4xl mb-6">{{ location?.name || 'The London Studio' }}</h2>

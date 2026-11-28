@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, BehaviorSubject } from 'rxjs';
-import { map, tap, catchError } from 'rxjs/operators';
+import { map, tap, catchError, filter, take } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -27,20 +27,37 @@ export class LocalDataService {
 
   private initializeStorage(): void {
     if (!this.siteData) return;
-    
-    // Only seed localStorage if no admin overrides exist
+
     const keys = [
       'home_sections', 'projects', 'videos', 'feedbacks',
       'about', 'profile', 'experiences', 'location',
       'company_register'
     ];
 
+    const snapshotKey = this.STORAGE_PREFIX + 'seed_snapshot';
+    let snapshot: Record<string, string> = {};
+    try {
+      const rawSnapshot = localStorage.getItem(snapshotKey);
+      if (rawSnapshot) {
+        snapshot = JSON.parse(rawSnapshot);
+      }
+    } catch {
+      snapshot = {};
+    }
+
+    // Re-seed a key if it is missing or if site-data.json changed since last seed
     keys.forEach(key => {
       const storageKey = this.STORAGE_PREFIX + key;
-      if (!localStorage.getItem(storageKey) && this.siteData[key]) {
-        localStorage.setItem(storageKey, JSON.stringify(this.siteData[key]));
+      if (this.siteData[key]) {
+        const serialized = JSON.stringify(this.siteData[key]);
+        if (!localStorage.getItem(storageKey) || snapshot[key] !== serialized) {
+          localStorage.setItem(storageKey, serialized);
+          snapshot[key] = serialized;
+        }
       }
     });
+
+    localStorage.setItem(snapshotKey, JSON.stringify(snapshot));
   }
 
   private getData(key: string): any {
@@ -285,20 +302,6 @@ export class LocalDataService {
     return of({ message: 'Company register saved' });
   }
 
-  // ==================== CONTACT (Save locally) ====================
-  submitContact(contact: any): Observable<any> {
-    const contacts = this.getData('contact_leads') || [];
-    contact.id = this.getNextId(contacts);
-    contact.submitted_at = new Date().toISOString();
-    contacts.push(contact);
-    this.setData('contact_leads', contacts);
-    return of({ message: 'Thank you! We have received your inquiry.' });
-  }
-
-  getContactLeads(): Observable<any[]> {
-    return of(this.getData('contact_leads') || []);
-  }
-
   // ==================== AUTH (Local) ====================
   login(username: string, password: string): Observable<any> {
     // Hardcoded admin credentials for frontend-only mode
@@ -335,13 +338,8 @@ export class LocalDataService {
       return of(true);
     }
     return this.dataLoaded.asObservable().pipe(
-      map(loaded => {
-        if (!loaded) {
-          // If still not loaded, try reading from localStorage directly
-          return true;
-        }
-        return loaded;
-      })
+      filter(loaded => loaded),
+      take(1)
     );
   }
 
@@ -350,7 +348,7 @@ export class LocalDataService {
     const keys = [
       'home_sections', 'projects', 'videos', 'feedbacks',
       'about', 'profile', 'experiences', 'location',
-      'company_register', 'contact_leads'
+      'company_register'
     ];
     keys.forEach(key => localStorage.removeItem(this.STORAGE_PREFIX + key));
     this.initializeStorage();

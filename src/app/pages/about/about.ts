@@ -2,7 +2,6 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LocalDataService } from '../../core/services/local-data.service';
-import { ContactService } from '../../core/services/contact.service';
 import { trigger, transition, style, animate } from '@angular/animations';
 
 @Component({
@@ -28,13 +27,8 @@ export class About implements OnInit {
 
   constructor(
     private localData: LocalDataService,
-    private cdr: ChangeDetectorRef,
-    public contactService: ContactService
+    private cdr: ChangeDetectorRef
   ) {}
-
-  openContact() {
-    this.contactService.open();
-  }
 
   ngOnInit() {
     this.loadAll();

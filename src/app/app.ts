@@ -3,14 +3,13 @@ import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Footer } from './shared/components/footer/footer';
 import { Header } from './shared/components/header/header';
-import { ContactModalComponent } from './shared/components/contact-modal/contact-modal';
 import { filter } from 'rxjs';
 import { trigger, transition, style, animate } from '@angular/animations';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Header, Footer, CommonModule, ContactModalComponent],
+  imports: [RouterOutlet, Header, Footer, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   animations: [

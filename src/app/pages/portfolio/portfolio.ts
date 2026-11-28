@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { LocalDataService } from '../../core/services/local-data.service';
-import { ContactService } from '../../core/services/contact.service';
 
 import { SafeUrlPipe } from '../../shared/pipes/safe-url.pipe';
 
@@ -44,13 +43,8 @@ export class Portfolio implements OnInit, OnDestroy {
 
   constructor(
     private localData: LocalDataService,
-    private cdr: ChangeDetectorRef,
-    public contactService: ContactService
+    private cdr: ChangeDetectorRef
   ) {}
-
-  openContact() {
-    this.contactService.open();
-  }
 
   ngOnInit(): void {
     this.loadProjects();

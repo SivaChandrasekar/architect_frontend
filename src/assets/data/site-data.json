@@ -3,21 +3,28 @@
     {
       "id": 1,
       "section_type": "Hero",
-      "title": "Designing the Future",
-      "description": "Innovative architectural solutions for modern living.",
+      "title": "Built for Modern Living",
+      "description": "We create contemporary spaces that reflect comfort, style, and lasting architectural value.",
       "image_url": "assets/images/1776963184.jpg",
       "company_name": "SJ Architects"
     },
     {
       "id": 2,
       "section_type": "Hero",
-      "title": "Building Dreams Into Reality",
-      "description": "Where vision meets structural excellence.",
+      "title": "Spaces That Speak Luxury",
+      "description": "Designed to reflect elegance and individuality, each project embodies a balance of comfort, style, and timeless appeal.",
+      "image_url": "assets/images/1776965329.jpg",
+      "company_name": "SJ Architects"
+    },{
+      "id": 3,
+      "section_type": "Hero",
+      "title": "Refined Spaces, Thoughtfully Designed",
+      "description": "A seamless blend of modern aesthetics and functional elegance, crafted to elevate everyday living.",
       "image_url": "assets/images/1776965329.jpg",
       "company_name": "SJ Architects"
     },
     {
-      "id": 3,
+      "id": 4,
       "section_type": "Feature",
       "title": "Spatial <br><span class='gold italic'>Poetry.</span>",
       "description": "Architecture is a visual art, and the buildings speak for themselves.",
@@ -25,7 +32,7 @@
       "company_name": "SJ Architects"
     },
     {
-      "id": 4,
+      "id": 5,
       "section_type": "Low",
       "title": "The intersection <br>of structural <br>integrity and <br><span class='italic'>poetic light.</span>",
       "description": "Curating a vision where architecture meets emotion. Every project is a testament to the balance of form, function, and the ethereal quality of light and space.",

@@ -1,16 +1,13 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ContactService } from '../../core/services/contact.service';
 import { LocalDataService } from '../../core/services/local-data.service';
-import { ToastrService } from 'ngx-toastr';
 import { trigger, transition, style, animate } from '@angular/animations';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './contact.html',
   styleUrls: ['./contact.scss'],
   animations: [
@@ -23,22 +20,11 @@ import { trigger, transition, style, animate } from '@angular/animations';
   ]
 })
 export class Contact implements OnInit {
-  formData = {
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    comments: ''
-  };
-
   location: any = null;
   loading = true;
-  submitting = false;
 
   constructor(
-    private contactService: ContactService,
     private localData: LocalDataService,
-    private toastr: ToastrService,
     private cdr: ChangeDetectorRef
   ) { }
 
@@ -83,35 +69,5 @@ export class Contact implements OnInit {
     }
 
     this.location = loc;
-  }
-
-  submit() {
-    if (!this.formData.firstName || !this.formData.email) {
-      this.toastr.warning('Please provide at least your name and email.', 'Almost there');
-      return;
-    }
-
-    this.submitting = true;
-    this.localData.submitContact(this.formData).subscribe({
-      next: () => {
-        this.toastr.success('Thank you! Your message has been sent to our studio.', 'Message Sent ✨');
-        this.submitting = false;
-        this.resetForm();
-      },
-      error: () => {
-        this.toastr.error('Something went wrong. Please try again.', 'Error ❌');
-        this.submitting = false;
-      }
-    });
-  }
-
-  private resetForm() {
-    this.formData = {
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      comments: ''
-    };
   }
 }

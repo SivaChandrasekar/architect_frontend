@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SafeUrlPipe } from '../../shared/pipes/safe-url.pipe';
 import { LocalDataService } from '../../core/services/local-data.service';
-import { ContactService } from '../../core/services/contact.service';
 
 import { trigger, transition, style, animate } from '@angular/animations';
 
@@ -47,13 +46,8 @@ export class Home implements OnInit {
 
   constructor(
     private localData: LocalDataService,
-    private cdr: ChangeDetectorRef,
-    public contactService: ContactService
+    private cdr: ChangeDetectorRef
   ) { }
-
-  openContact() {
-    this.contactService.open();
-  }
 
   ngOnInit(): void {
     this.loadHome();
