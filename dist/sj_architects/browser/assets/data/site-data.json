@@ -1,0 +1,206 @@
+{
+  "home_sections": [
+    {
+      "id": 1,
+      "section_type": "Hero",
+      "title": "Built for Modern Living",
+      "description": "We create contemporary spaces that reflect comfort, style, and lasting architectural value.",
+      "image_url": "assets/images/1776941535.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 2,
+      "section_type": "Hero",
+      "title": "Spaces That Speak Luxury",
+      "description": "Designed to reflect elegance and individuality, each project embodies a balance of comfort, style, and timeless appeal.",
+      "image_url": "assets/images/1776965151.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 3,
+      "section_type": "Hero",
+      "title": "Refined Spaces, Thoughtfully Designed",
+      "description": "A seamless blend of modern aesthetics and functional elegance, crafted to elevate everyday living.",
+      "image_url": "assets/images/1776842524.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 4,
+      "section_type": "Feature",
+      "title": "Defined by Vision. Designed for Eternity.",
+      "description": "We create bespoke architectural spaces where every detail is intentional, every material is curated, and every design stands the test of time.",
+      "image_url": "assets/images/1776941535.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 5,
+      "section_type": "Low",
+      "title": "Where Modern Design Meets Timeless Comfort.",
+      "description": "Crafted with precision and layered with rich materials, this home reflects a perfect harmony of style, space, and function.",
+      "image_url": "assets/images/1776965329.jpg",
+      "company_name": "Minimalist Indian Architecture, 2025"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Modern Residential Villa",
+      "description": "A contemporary residential villa featuring clean lines, open spaces, and sustainable design elements that blend seamlessly with the natural landscape.",
+      "location": "Madurai, India",
+      "cover_image": "assets/images/1776965105.jpg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776965105.jpg",
+        "assets/images/1776965123.jpg",
+        "assets/images/1776965134.jpg",
+        "assets/images/1776965144.jpg",
+        "assets/images/1776965151.jpg",
+        "assets/images/1776965156.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Luxury Apartment Complex",
+      "description": "Premium residential towers with world-class amenities and park views, designed to redefine urban living.",
+      "location": "Chennai, India",
+      "cover_image": "assets/images/1776965160.jpg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776965160.jpg",
+        "assets/images/1776965166.jpg",
+        "assets/images/1776965172.jpg"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Heritage Restoration Project",
+      "description": "Careful restoration of a heritage building preserving its original character while incorporating modern structural reinforcements.",
+      "location": "Sivagangai, India",
+      "cover_image": "assets/images/1776965583.jpg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776965583.jpg",
+        "assets/images/1776965592.jpg",
+        "assets/images/1776965721774379100.jpg",
+        "assets/images/1776965721775422900.jpg",
+        "assets/images/1776965721775938300.jpg",
+        "assets/images/1776965721776455700.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Commercial Office Tower",
+      "description": "A 25-story luxury office complex in the heart of the city with cutting-edge sustainable features.",
+      "location": "Bangalore, India",
+      "cover_image": "assets/images/1776965721780134100.jpg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776965721780134100.jpg",
+        "assets/images/1776965721782967800.jpg",
+        "assets/images/1776965762004898300.jpg",
+        "assets/images/1776965762005976200.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Eco-Friendly Community Center",
+      "description": "A community space designed with sustainable materials and energy-efficient systems, serving as a model for green architecture.",
+      "location": "Coimbatore, India",
+      "cover_image": "assets/images/1776965762014489500.jpg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776965762014489500.jpg",
+        "assets/images/1776965762020220300.jpg"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Urban Mixed-Use Development",
+      "description": "A mixed-use development combining retail, residential, and office spaces in a vibrant urban setting.",
+      "location": "Madurai, India",
+      "cover_image": "assets/images/1776966597059881600.jpeg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776966597059881600.jpeg",
+        "assets/images/1776966603501137900.jpeg",
+        "assets/images/1776966609598333400.jpeg"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": 1,
+      "title": "Elevating Everyday Living",
+      "description": "Designed with precision to bring elegance, comfort, and modern luxury into every corner",
+      "video_url": "assets/videos/1776944186.mp4"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1,
+      "client_name": "Arun Kumar",
+      "description": "Absolutely stunning designs. They turned our vision into reality with incredible detail.",
+      "company": "Global Corp India"
+    },
+    {
+      "id": 2,
+      "client_name": "Priya Sundar",
+      "description": "Professional and creative. The team at SJ Architects is top-notch.",
+      "company": "Tech Innovators"
+    },
+    {
+      "id": 3,
+      "client_name": "Rajesh Menon",
+      "description": "Every detail reflects thoughtful design and precision. What we received is not just a house, but a space we're proud to call home.",
+      "company": "Meridian Properties"
+    }
+  ],
+  "about": {
+    "id": 1,
+    "image": "assets/images/1776938660.jpg",
+    "title": "SJ ARCHITECTS & BUILDERS",
+    "heading": "Crafting Modern Excellence",
+    "description": "SJ Architects & Builders is a trusted name in architecture and construction in Madurai, delivering thoughtfully designed spaces with precision and care. We offer complete, end-to-end solutions—from architectural planning and design to construction and final handover. With a strong focus on quality, detail, and modern living, we bring together innovative design, skilled craftsmanship, and reliable execution. Every project we undertake is carefully managed, ensuring the right balance of aesthetics, functionality, and durability. Whether you're planning your dream home or a bespoke residential project, SJ Architects & Builders stands as a dependable partner—committed to turning your vision into a space that is elegant, efficient, and built to last.",
+    "craft_title": "Test Detail & Craft",
+    "craft_heading": "Light & Spatial Harmony",
+    "craft_f1_title": "Sustainable Design",
+    "craft_f1_desc": "We embrace eco-conscious architecture by using locally sourced and sustainable materials, creating spaces that are both timeless and environmentally responsible.",
+    "craft_f2_title": "Smart Space Planning",
+    "craft_f2_desc": "Every layout is thoughtfully designed to maximize natural light, ventilation, and functionality—ensuring comfort and efficiency in every project."
+  },
+  "profile": {
+    "id": 1,
+    "image": "assets/images/1776940695.jpeg",
+    "title": "Lead Architect",
+    "description": "Our vision is to blend innovation with traditional craftsmanship to create timeless architectural masterpieces."
+  },
+  "experiences": [
+    {
+      "id": 1,
+      "year": "2023",
+      "title": "The Beginning of Our Journey",
+      "description": "The Beginning of Our Journey In 2023, we took our first step toward creating impactful digital experiences. What started as an idea has grown into a passionate mission to build quality-driven solutions for the future.",
+      "icon": "award"
+    }
+  ],
+  "location": {
+    "id": 1,
+    "name": "SJ Architects & Builders",
+    "address": "22D Kondu Tholu,north street,east sandai pettai",
+    "city": "Madurai",
+    "postal_code": "625009",
+    "country": "India",
+    "lat": 9.916575199999997,
+    "lng": 78.13917190000001,
+    "zoom": 12,
+    "marker_title": "SJ Architects HQ",
+    "marker_color": "#FF5733",
+    "phone": "7904924658",
+    "email": "sjarchitects@gmail.com"
+  },
+  "company_register": {
+    "id": 1,
+    "title": "SJ ARCHITECTS & BUILDERS",
+    "created_at": "2024-01-01"
+  }
+}
