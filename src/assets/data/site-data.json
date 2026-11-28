@@ -1,0 +1,274 @@
+{
+  "home_sections": [
+    {
+      "id": 1,
+      "section_type": "Hero",
+      "title": "Designing the Future",
+      "description": "Innovative architectural solutions for modern living.",
+      "image_url": "assets/images/1776963184.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 2,
+      "section_type": "Hero",
+      "title": "Building Dreams Into Reality",
+      "description": "Where vision meets structural excellence.",
+      "image_url": "assets/images/1776965329.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 3,
+      "section_type": "Feature",
+      "title": "Spatial <br><span class='gold italic'>Poetry.</span>",
+      "description": "Architecture is a visual art, and the buildings speak for themselves.",
+      "image_url": "assets/images/1776938660.jpg",
+      "company_name": "SJ Architects"
+    },
+    {
+      "id": 4,
+      "section_type": "Low",
+      "title": "The intersection <br>of structural <br>integrity and <br><span class='italic'>poetic light.</span>",
+      "description": "Curating a vision where architecture meets emotion. Every project is a testament to the balance of form, function, and the ethereal quality of light and space.",
+      "image_url": "assets/images/1776965336.jpg",
+      "company_name": "SJ Architects"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Modern Residential Villa",
+      "description": "A contemporary residential villa featuring clean lines, open spaces, and sustainable design elements that blend seamlessly with the natural landscape.",
+      "location": "Madurai, India",
+      "cover_image": "assets/images/1776965105.jpg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776965105.jpg",
+        "assets/images/1776965123.jpg",
+        "assets/images/1776965134.jpg",
+        "assets/images/1776965144.jpg",
+        "assets/images/1776965151.jpg",
+        "assets/images/1776965156.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Luxury Apartment Complex",
+      "description": "Premium residential towers with world-class amenities and park views, designed to redefine urban living.",
+      "location": "Chennai, India",
+      "cover_image": "assets/images/1776965160.jpg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776965160.jpg",
+        "assets/images/1776965166.jpg",
+        "assets/images/1776965172.jpg"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Heritage Restoration Project",
+      "description": "Careful restoration of a heritage building preserving its original character while incorporating modern structural reinforcements.",
+      "location": "Sivagangai, India",
+      "cover_image": "assets/images/1776965583.jpg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776965583.jpg",
+        "assets/images/1776965592.jpg",
+        "assets/images/1776965721774379100.jpg",
+        "assets/images/1776965721775422900.jpg",
+        "assets/images/1776965721775938300.jpg",
+        "assets/images/1776965721776455700.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Commercial Office Tower",
+      "description": "A 25-story luxury office complex in the heart of the city with cutting-edge sustainable features.",
+      "location": "Bangalore, India",
+      "cover_image": "assets/images/1776965721780134100.jpg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776965721780134100.jpg",
+        "assets/images/1776965721782967800.jpg",
+        "assets/images/1776965762004898300.jpg",
+        "assets/images/1776965762005976200.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Eco-Friendly Community Center",
+      "description": "A community space designed with sustainable materials and energy-efficient systems, serving as a model for green architecture.",
+      "location": "Coimbatore, India",
+      "cover_image": "assets/images/1776965762014489500.jpg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776965762014489500.jpg",
+        "assets/images/1776965762020220300.jpg"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Private Estate Residence",
+      "description": "An exclusive private estate featuring sprawling gardens, modern interiors, and a seamless indoor-outdoor living experience.",
+      "location": "Trichy, India",
+      "cover_image": "assets/images/1776966416564120900.jpeg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776966416564120900.jpeg",
+        "assets/images/1776966422342297300.jpeg",
+        "assets/images/1776966434759865100.jpeg",
+        "assets/images/1776966485143749300.jpeg",
+        "assets/images/1776966491931863400.jpeg",
+        "assets/images/1776966491933423900.jpeg",
+        "assets/images/1776966491933964200.jpeg"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Urban Mixed-Use Development",
+      "description": "A mixed-use development combining retail, residential, and office spaces in a vibrant urban setting.",
+      "location": "Madurai, India",
+      "cover_image": "assets/images/1776966597059881600.jpeg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776966597059881600.jpeg",
+        "assets/images/1776966603501137900.jpeg",
+        "assets/images/1776966609598333400.jpeg"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Boutique Hotel Design",
+      "description": "A boutique hospitality project blending traditional architectural elements with contemporary luxury amenities.",
+      "location": "Rameshwaram, India",
+      "cover_image": "assets/images/1776966648913902800.jpeg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776966648913902800.jpeg",
+        "assets/images/1776966648914419500.jpeg",
+        "assets/images/1776966648921199500.jpeg"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Educational Campus Design",
+      "description": "Modern educational campus with state-of-the-art facilities designed to inspire learning and creativity.",
+      "location": "Salem, India",
+      "cover_image": "assets/images/1776966711851205700.jpeg",
+      "project_type": "construction",
+      "images": [
+        "assets/images/1776966711851205700.jpeg",
+        "assets/images/1776966731307508600.jpeg",
+        "assets/images/1776966741721793700.jpeg"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Waterfront Living Complex",
+      "description": "A premium waterfront residential complex offering panoramic views and luxurious living spaces.",
+      "location": "Pondicherry, India",
+      "cover_image": "assets/images/1776966753510021200.jpeg",
+      "project_type": "architecture",
+      "images": [
+        "assets/images/1776966753510021200.jpeg",
+        "assets/images/1776966753514640500.jpeg",
+        "assets/images/1776966753517216900.jpeg"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": 1,
+      "title": "Architecture Reel 2024",
+      "description": "A highlight reel of our most impactful designs from the past year.",
+      "video_url": "assets/videos/1776944186.mp4"
+    },
+    {
+      "id": 2,
+      "title": "Design Process",
+      "description": "Behind the scenes of our creative design process.",
+      "video_url": "assets/videos/1776443592.mp4"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1,
+      "client_name": "Arun Kumar",
+      "description": "Absolutely stunning designs. They turned our vision into reality with incredible detail.",
+      "company": "Global Corp India"
+    },
+    {
+      "id": 2,
+      "client_name": "Priya Sundar",
+      "description": "Professional and creative. The team at SJ Architects is top-notch.",
+      "company": "Tech Innovators"
+    },
+    {
+      "id": 3,
+      "client_name": "Rajesh Menon",
+      "description": "Every detail reflects thoughtful design and precision. What we received is not just a house, but a space we're proud to call home.",
+      "company": "Meridian Properties"
+    }
+  ],
+  "about": {
+    "id": 1,
+    "image": "assets/images/1776963607.jpeg",
+    "title": "SJ Architects",
+    "heading": "Crafting Modern Excellence",
+    "description": "With over 10 years of experience, we specialize in creating sustainable and aesthetic urban spaces that redefine luxury and functionality.",
+    "craft_title": "Detail & Craft",
+    "craft_heading": "Precision in Every Centimeter.",
+    "craft_f1_title": "Sustainable Sourcing",
+    "craft_f1_desc": "We prioritize local, reclaimed materials that tell a story of their origin while minimizing carbon footprint.",
+    "craft_f2_title": "Lighting Analysis",
+    "craft_f2_desc": "Every window placement is calculated to maximize natural light based on the sun's seasonal path."
+  },
+  "profile": {
+    "id": 1,
+    "image": "assets/images/1776963184.jpg",
+    "title": "J Shafathullah",
+    "description": "Our vision is to blend innovation with traditional craftsmanship to create timeless architectural masterpieces."
+  },
+  "experiences": [
+    {
+      "id": 1,
+      "year": "2024",
+      "title": "Leading Innovation Award",
+      "description": "Recognized for pioneering sustainable design in corporate architecture.",
+      "icon": "award"
+    },
+    {
+      "id": 2,
+      "year": "2022",
+      "title": "100th Project Milestone",
+      "description": "Completed our 100th successful residential project in Tamil Nadu.",
+      "icon": "milestone"
+    },
+    {
+      "id": 3,
+      "year": "2018",
+      "title": "Firm Founded",
+      "description": "SJ Architects was established with a mission to transform urban living.",
+      "icon": "building"
+    }
+  ],
+  "location": {
+    "id": 1,
+    "name": "SJ Architects & Builders",
+    "address": "123 Architecture Lane, OMR",
+    "city": "Chennai",
+    "postal_code": "600001",
+    "country": "India",
+    "lat": 9.916575199999997,
+    "lng": 78.13917190000001,
+    "zoom": 12,
+    "marker_title": "SJ Architects HQ",
+    "marker_color": "#FF5733",
+    "phone": "7904924658",
+    "email": "sjarchitects@gmail.com"
+  },
+  "company_register": {
+    "id": 1,
+    "title": "© 2024 SJ ARCHITECTS & BUILDERS. ALL RIGHTS RESERVED.",
+    "created_at": "2024-01-01"
+  }
+}

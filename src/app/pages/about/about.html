@@ -3,7 +3,7 @@
   <!-- 🏗️ SECTION 1: THE FOUNDATION (HERO) -->
   <section class="foundation-hero">
     <div class="hero-image-side">
-      <img [src]="getImgUrl(about?.image || '/uploads/building image.jpg')" alt="The Foundation" class="hero-img">
+      <img [src]="getImgUrl(about?.image || 'assets/images/1776963607.jpeg')" alt="The Foundation" class="hero-img">
     </div>
     <div class="container hero-content-side">
       <div class="floating-brand-card" data-aos="fade-left">
@@ -124,7 +124,7 @@
         </div>
       </div>
       <div class="profile-media" data-aos="reveal-left">
-        <img [src]="getImgUrl(profile?.image || '/uploads/one_man.jpg')"
+        <img [src]="getImgUrl(profile?.image || 'assets/images/1776963184.jpg')"
           [style.transform]="getRotation(profile?.image || '')" class="lead-photo">
         <div class="profile-tag">
           <span class="serif">{{ profile?.title || 'J Shafathullah' }}</span>

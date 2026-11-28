@@ -76,7 +76,7 @@
               <label>Background Image</label>
               <div class="upload-control">
                 <img *ngIf="newSection.image_url"
-                  [src]="(newSection.image_url.startsWith('/uploads') ? api.BASE_URL : '') + newSection.image_url"
+                  [src]="newSection.image_url"
                   class="thumbnail">
                 <button class="upload-btn" (click)="fN.click()">UPLOAD IMAGE</button>
                 <input type="file" #fN (change)="onFileSelected($event, newSection)" hidden>
@@ -96,7 +96,7 @@
             <div class="input-group full">
               <label>Media</label>
               <div class="upload-control">
-                <img *ngIf="s.image_url" [src]="(s.image_url.startsWith('/uploads') ? api.BASE_URL : '') + s.image_url"
+                <img *ngIf="s.image_url" [src]="s.image_url"
                   class="thumbnail">
                 <button class="upload-btn" (click)="fH.click()">UPLOAD</button>
                 <input type="file" #fH (change)="onFileSelected($event, s)" hidden>
@@ -105,7 +105,7 @@
           </div>
           <div class="card-actions">
             <button class="save-btn" (click)="updateSection(s)">SAVE</button>
-            <button class="delete-btn" (click)="deleteListItem(api.HOME, s.id, loadSections.bind(this))">DELETE</button>
+            <button class="delete-btn" (click)="deleteSection(s.id)">DELETE</button>
           </div>
         </div>
       </div>
@@ -129,7 +129,7 @@
               <label>Cover</label>
               <div class="upload-control">
                 <img *ngIf="newProject.cover_image"
-                  [src]="(newProject.cover_image.startsWith('/uploads') ? api.BASE_URL : '') + newProject.cover_image"
+                  [src]="newProject.cover_image"
                   class="thumbnail">
                 <label for="coverNew" class="upload-btn">CHOOSE COVER</label>
                 <input type="file" id="coverNew" (change)="onFileSelected($event, newProject, 'cover_image')" hidden>
@@ -140,7 +140,7 @@
               <div class="gallery-manager">
                 <div class="gallery-grid">
                   <div *ngFor="let img of newProject.images; let i = index; trackBy: trackByFn" class="gallery-item">
-                    <img [src]="(img.startsWith('/uploads') ? api.BASE_URL : '') + img">
+                    <img [src]="img">
                     <button class="remove-img" (click)="removeGalleryImage(newProject, i)">×</button>
                   </div>
                 </div>
@@ -170,7 +170,7 @@
               <label>Cover Image</label>
               <div class="upload-control">
                 <img *ngIf="p.cover_image"
-                  [src]="(p.cover_image.startsWith('/uploads') ? api.BASE_URL : '') + p.cover_image" class="thumbnail">
+                  [src]="p.cover_image" class="thumbnail">
                 <label [for]="'coverEdit' + p.id" class="upload-btn">REPLACE COVER</label>
                 <input type="file" [id]="'coverEdit' + p.id" (change)="onFileSelected($event, p, 'cover_image')" hidden>
               </div>
@@ -181,7 +181,7 @@
               <div class="gallery-manager">
                 <div class="gallery-grid">
                   <div *ngFor="let img of p.images; let i = index; trackBy: trackByFn" class="gallery-item">
-                    <img [src]="(img.startsWith('/uploads') ? api.BASE_URL : '') + img">
+                    <img [src]="img">
                     <button class="remove-img" (click)="removeGalleryImage(p, i)">×</button>
                   </div>
                 </div>
@@ -193,7 +193,7 @@
           <div class="card-actions">
             <button class="save-btn" (click)="saveProject(p)">SAVE</button>
             <button class="delete-btn"
-              (click)="deleteListItem(api.PROJECT_CRUD, p.id, loadProjects.bind(this))">DELETE</button>
+              (click)="deleteProject(p.id)">DELETE</button>
           </div>
         </div>
       </div>
@@ -235,7 +235,7 @@
           <div class="card-actions">
             <button class="save-btn" (click)="saveVideo(v)">SAVE</button>
             <button class="delete-btn"
-              (click)="deleteListItem(api.VIDEO_CRUD, v.id, loadVideos.bind(this))">DELETE</button>
+              (click)="deleteVideo(v.id)">DELETE</button>
           </div>
         </div>
       </div>
@@ -264,7 +264,7 @@
             <div class="input-group full">
               <label>Main About Image</label>
               <div class="upload-control">
-                <img *ngIf="about.image" [src]="(about.image.startsWith('/uploads') ? api.BASE_URL : '') + about.image"
+                <img *ngIf="about.image" [src]="about.image"
                   [style.transform]="getRotationStyle(about.image)"
                   class="thumbnail">
                 <div class="media-actions">
@@ -275,7 +275,7 @@
               </div>
             </div>
           </div>
-          <div class="card-actions mt-6"><button class="save-btn" (click)="saveSingle(api.ABOUT, about, 'Updated')">SAVE
+          <div class="card-actions mt-6"><button class="save-btn" (click)="saveAbout()">SAVE
               ABOUT</button></div>
         </div>
       </div>
@@ -323,7 +323,7 @@
           <div class="card-actions">
             <button class="save-btn" (click)="saveExperience(e)">UPDATE MILESTONE</button>
             <button class="delete-btn"
-              (click)="deleteListItem(api.EXPERIENCE, e.id, loadExperiences.bind(this))">REMOVE</button>
+              (click)="deleteExperience(e.id)">REMOVE</button>
           </div>
         </div>
       </div>
@@ -348,7 +348,7 @@
           <div class="card-actions">
             <button class="save-btn" (click)="saveFeedback(f)">SAVE CHANGES</button>
             <button class="delete-btn"
-              (click)='deleteListItem(api.FEEDBACK, f.id, loadFeedbacks.bind(this))'>DELETE</button>
+              (click)='deleteFeedback(f.id)'>DELETE</button>
           </div>
         </div>
       </div>
@@ -364,7 +364,7 @@
               <label>Profile Image</label>
               <div class="upload-control">
                 <img *ngIf="profile.image"
-                  [src]="(profile.image.startsWith('/uploads') ? api.BASE_URL : '') + profile.image" 
+                  [src]="profile.image" 
                   [style.transform]="getRotationStyle(profile.image)"
                   class="thumbnail">
                 <div class="media-actions">
@@ -376,7 +376,7 @@
             </div>
           </div>
           <div class="card-actions mt-6">
-            <button class="save-btn" (click)="saveSingle(api.PROFILE, profile, 'Profile Updated')">SAVE PROFILE</button>
+            <button class="save-btn" (click)="saveProfile()">SAVE PROFILE</button>
           </div>
         </div>
       </div>
@@ -401,7 +401,7 @@
             <div class="input-group"><label>Marker Color</label><input [(ngModel)]="location.marker_color"></div>
           </div>
           <div class="card-actions mt-6">
-            <button class="save-btn" (click)="saveSingle(api.LOCATION, location, 'Office Profile & Map Updated')">UPDATE
+            <button class="save-btn" (click)="saveLocation()">UPDATE
               ALL DETAILS</button>
           </div>
         </div>
@@ -418,7 +418,7 @@
             </div>
           </div>
           <div class="card-actions mt-6">
-            <button class="save-btn" (click)="saveSingle(api.COMPANY_REGISTER, companyRegister, 'Footer text updated!')">SAVE CHANGES</button>
+            <button class="save-btn" (click)="saveCompanyRegister()">SAVE CHANGES</button>
           </div>
         </div>
       </div>

@@ -2,8 +2,7 @@ import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-import { ApiConfig } from '../../core/services/api-config';
-import { DataService } from '../../core/services/data-service';
+import { LocalDataService } from '../../core/services/local-data.service';
 import { ContactService } from '../../core/services/contact.service';
 
 import { SafeUrlPipe } from '../../shared/pipes/safe-url.pipe';
@@ -44,8 +43,7 @@ export class Portfolio implements OnInit, OnDestroy {
   currentImgIndex = 0;
 
   constructor(
-    private api: ApiConfig,
-    private data: DataService,
+    private localData: LocalDataService,
     private cdr: ChangeDetectorRef,
     public contactService: ContactService
   ) {}
@@ -57,7 +55,7 @@ export class Portfolio implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadProjects();
     this.loadVideos();
-    this.loadFeedbacks(); // 👈 Added this
+    this.loadFeedbacks();
     this.startAutoplay();
   }
 
@@ -66,40 +64,30 @@ export class Portfolio implements OnInit, OnDestroy {
   }
 
   loadProjects() {
-    this.data.get(this.api.PROJECT).subscribe((res: any) => {
-      this.projects = res.map((p: any) => ({
-        ...p,
-        cover_image: p.cover_image && p.cover_image.startsWith('/uploads') ? this.api.BASE_URL + p.cover_image : p.cover_image,
-        images: p.images ? p.images.map((img: string) => img.startsWith('/uploads') ? this.api.BASE_URL + img : img) : []
-      }));
+    this.localData.getProjects().subscribe((res: any) => {
+      this.projects = res;
       this.cdr.detectChanges();
     });
   }
 
   loadVideos() {
-    this.data.get(this.api.VIDEO).subscribe({
+    this.localData.getVideos().subscribe({
       next: (res: any) => {
         if (!Array.isArray(res)) return;
-        this.videos = res.map((v: any) => {
-          const newV = { ...v };
-          if (newV.video_url && newV.video_url.startsWith('/uploads')) {
-            newV.video_url = this.api.BASE_URL + newV.video_url;
-          }
-          return newV;
-        });
+        this.videos = res;
         this.cdr.detectChanges();
       },
-      error: (err) => console.error("Videos Fetch Failed:", err)
+      error: (err) => console.error("Videos Load Failed:", err)
     });
   }
 
   loadFeedbacks() {
-    this.data.get(this.api.FEEDBACKS).subscribe({
+    this.localData.getFeedbacks().subscribe({
       next: (res: any) => {
         this.feedbacks = res as any[];
         this.cdr.detectChanges();
       },
-      error: (err) => console.error("Feedbacks Fetch Failed:", err)
+      error: (err) => console.error("Feedbacks Load Failed:", err)
     });
   }
 
@@ -129,7 +117,7 @@ export class Portfolio implements OnInit, OnDestroy {
   startAutoplay() {
     this.autoplayInterval = setInterval(() => {
       this.nextFeedback();
-    }, 30000); // 30 seconds
+    }, 30000);
   }
 
   clearAutoplay() {

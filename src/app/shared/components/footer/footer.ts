@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { DataService } from '../../../core/services/data-service';
-import { ApiConfig } from '../../../core/services/api-config';
+import { LocalDataService } from '../../../core/services/local-data.service';
 
 @Component({
   selector: 'app-footer',
@@ -15,14 +14,14 @@ export class Footer implements OnInit {
   location: any = {};
   footerText: string = ' SJ ARCHITECTS & BUILDERS';
 
-  constructor(private data: DataService, private api: ApiConfig) { }
+  constructor(private localData: LocalDataService) { }
 
   ngOnInit() {
-    this.data.get(this.api.LOCATION).subscribe((res: any) => {
+    this.localData.getLocation().subscribe((res: any) => {
       this.location = res || {};
     });
 
-    this.data.get(this.api.COMPANY_REGISTER).subscribe((res: any) => {
+    this.localData.getCompanyRegister().subscribe((res: any) => {
       if (res && res.title) {
         this.footerText = res.title;
       }

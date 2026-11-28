@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ContactService } from '../../../core/services/contact.service';
-import { DataService } from '../../../core/services/data-service';
-import { ApiConfig } from '../../../core/services/api-config';
+import { LocalDataService } from '../../../core/services/local-data.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -26,8 +25,7 @@ export class ContactModalComponent {
 
   constructor(
     public contactService: ContactService,
-    private data: DataService,
-    private api: ApiConfig,
+    private localData: LocalDataService,
     private toastr: ToastrService
   ) {}
 
@@ -42,9 +40,8 @@ export class ContactModalComponent {
     }
 
     this.submitting = true;
-    
-    // We will create the /contact endpoint in the backend next
-    this.data.post(this.api.CONTACT, this.formData).subscribe({
+
+    this.localData.submitContact(this.formData).subscribe({
       next: () => {
         this.toastr.success('Thank you! Your message has been sent to our studio.', 'Message Sent ✨');
         this.submitting = false;
@@ -52,7 +49,7 @@ export class ContactModalComponent {
         this.close();
       },
       error: () => {
-        this.toastr.error('Something went wrong. Please try again or call us directly.', 'Connection Error ❌');
+        this.toastr.error('Something went wrong. Please try again or call us directly.', 'Error ❌');
         this.submitting = false;
       }
     });

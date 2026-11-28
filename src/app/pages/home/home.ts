@@ -2,8 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SafeUrlPipe } from '../../shared/pipes/safe-url.pipe';
-import { ApiConfig } from '../../core/services/api-config';
-import { DataService } from '../../core/services/data-service';
+import { LocalDataService } from '../../core/services/local-data.service';
 import { ContactService } from '../../core/services/contact.service';
 
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -47,8 +46,7 @@ export class Home implements OnInit {
   isFullScreen: boolean = false;
 
   constructor(
-    private api: ApiConfig,
-    private data: DataService,
+    private localData: LocalDataService,
     private cdr: ChangeDetectorRef,
     public contactService: ContactService
   ) { }
@@ -101,13 +99,7 @@ export class Home implements OnInit {
       return;
     }
 
-    this.homeData = res.map((item: any) => {
-      const newItem = { ...item };
-      if (newItem.image_url && newItem.image_url.startsWith('/uploads')) {
-        newItem.image_url = this.api.BASE_URL + newItem.image_url;
-      }
-      return newItem;
-    });
+    this.homeData = res;
 
     // Extract all Hero slides (Case-insensitive & trimmed)
     this.heroSlides = this.homeData.filter(x =>
@@ -116,7 +108,6 @@ export class Home implements OnInit {
 
     // Fallback if no hero sections found, but data exists
     if (this.heroSlides.length === 0 && this.homeData.length > 0) {
-      // If we can't find a "Hero" type, try to find ANY section with an image to show
       const fallback = this.homeData.find(x => x.image_url) || this.homeData[0];
       this.heroSlides = [fallback];
     }
@@ -128,7 +119,7 @@ export class Home implements OnInit {
   }
 
   loadHome() {
-    // 1. Instant 0ms Hydration from Cache
+    // 1. Instant hydration from cache
     if (typeof window !== 'undefined') {
       const cached = localStorage.getItem('sj_home_data');
       if (cached) {
@@ -140,8 +131,8 @@ export class Home implements OnInit {
       }
     }
 
-    // 2. Background Sync
-    this.data.get(this.api.HOME).subscribe({
+    // 2. Load from local data service
+    this.localData.getHomeSections().subscribe({
       next: (res: any) => {
         if (typeof window !== 'undefined' && res) {
           localStorage.setItem('sj_home_data', JSON.stringify(res));
@@ -149,7 +140,7 @@ export class Home implements OnInit {
         this.processHomeData(res);
       },
       error: (err: any) => {
-        console.error("Home Data Fetch Failed:", err);
+        console.error("Home Data Load Failed:", err);
       }
     });
   }
@@ -165,18 +156,15 @@ export class Home implements OnInit {
       }
     }
 
-    this.data.get(this.api.PROJECT).subscribe({
+    this.localData.getProjects().subscribe({
       next: (res: any) => {
         if (typeof window !== 'undefined' && res) {
           localStorage.setItem('sj_project_data', JSON.stringify(res));
-          this.projects = res.map((p: any) => ({
-            ...p,
-            cover_image: p.cover_image && p.cover_image.startsWith('/uploads') ? this.api.BASE_URL + p.cover_image : p.cover_image
-          })).slice(0, 4);
+          this.projects = res.slice(0, 4);
           this.cdr.detectChanges();
         }
       },
-      error: (err) => console.error("Projects Fetch Failed:", err)
+      error: (err) => console.error("Projects Load Failed:", err)
     });
   }
 
@@ -191,7 +179,7 @@ export class Home implements OnInit {
       }
     }
 
-    this.data.get(this.api.FEEDBACK).subscribe({
+    this.localData.getFeedbacks().subscribe({
       next: (res: any) => {
         if (typeof window !== 'undefined' && res) {
           localStorage.setItem('sj_feedback_data', JSON.stringify(res));
@@ -199,7 +187,7 @@ export class Home implements OnInit {
           this.cdr.detectChanges();
         }
       },
-      error: (err) => console.error("Feedbacks Fetch Failed:", err)
+      error: (err) => console.error("Feedbacks Load Failed:", err)
     });
   }
 
@@ -214,7 +202,7 @@ export class Home implements OnInit {
       }
     }
 
-    this.data.get(this.api.LOCATION).subscribe({
+    this.localData.getLocation().subscribe({
       next: (res: any) => {
         const finalLoc = Array.isArray(res) ? res[0] : res;
         if (finalLoc) {
@@ -223,25 +211,21 @@ export class Home implements OnInit {
         }
       },
       error: (err) => {
-        console.error("Location Fetch Failed:", err);
+        console.error("Location Load Failed:", err);
       }
     });
   }
 
   private processLocation(loc: any) {
     if (!loc) return;
-    const addressStr = `${loc.address || ''} ${loc.city || ''} ${loc.postal_code || ''} ${loc.country || ''}`.trim();
-
-    // Use name + address for the query, but ensure coordinates are used for centering if available
     const studioName = loc.name || 'SJ ARCHITECTS & BUILDERS';
-    const lat = loc.lat || loc.Lat || 0;
-    const lng = loc.lng || loc.Lng || 0;
 
     if (studioName.toUpperCase().includes('SJ ARCHITECTS')) {
-      // Use the absolute, exact Google Maps Embed pb= string for S.J Architects and Builders
-      // This is the only 100% reliable way to force the exact Place Card to load without an API key
       loc.mapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.208628256384!2d78.13917190000001!3d9.916575199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c5a15568a8c5%3A0x773b56971f4a6741!2sSJ%20Architects%20and%20Builders!5e0!3m2!1sen!2sin!4v1777028062362!5m2!1sen!2sin";
     } else {
+      const addressStr = `${loc.address || ''} ${loc.city || ''} ${loc.postal_code || ''} ${loc.country || ''}`.trim();
+      const lat = loc.lat || 0;
+      const lng = loc.lng || 0;
       let query = '';
       if (lat && lng) {
         query = `${lat},${lng} (${studioName})`;
@@ -251,28 +235,18 @@ export class Home implements OnInit {
       loc.mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=18&output=embed`;
     }
 
-    // Ensure coordinates are visible for debugging
-    loc.lat = lat;
-    loc.lng = lng;
-
     this.location = loc;
     this.cdr.detectChanges();
   }
 
   loadVideos() {
-    this.data.get(this.api.VIDEO).subscribe({
+    this.localData.getVideos().subscribe({
       next: (res: any) => {
         if (!Array.isArray(res)) return;
-        this.videos = res.map((v: any) => {
-          const newV = { ...v };
-          if (newV.video_url && newV.video_url.startsWith('/uploads')) {
-            newV.video_url = this.api.BASE_URL + newV.video_url;
-          }
-          return newV;
-        });
+        this.videos = res;
         this.cdr.detectChanges();
       },
-      error: (err) => console.error("Videos Fetch Failed:", err)
+      error: (err) => console.error("Videos Load Failed:", err)
     });
   }
 
