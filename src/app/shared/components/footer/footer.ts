@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LocalDataService } from '../../../core/services/local-data.service';
@@ -12,18 +12,27 @@ import { LocalDataService } from '../../../core/services/local-data.service';
 })
 export class Footer implements OnInit {
   location: any = {};
-  footerText: string = ' SJ ARCHITECTS & BUILDERS';
+  footerText: string = 'SJ ARCHITECTS & BUILDERS';
 
-  constructor(private localData: LocalDataService) { }
+  constructor(
+    private localData: LocalDataService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit() {
     this.localData.getLocation().subscribe((res: any) => {
-      this.location = res || {};
+      Promise.resolve().then(() => {
+        this.location = res || {};
+        this.cdr.markForCheck();
+      });
     });
 
     this.localData.getCompanyRegister().subscribe((res: any) => {
       if (res && res.title) {
-        this.footerText = res.title;
+        Promise.resolve().then(() => {
+          this.footerText = res.title;
+          this.cdr.markForCheck();
+        });
       }
     });
   }

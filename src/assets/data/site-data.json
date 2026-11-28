@@ -5,7 +5,7 @@
       "section_type": "Hero",
       "title": "Built for Modern Living",
       "description": "We create contemporary spaces that reflect comfort, style, and lasting architectural value.",
-      "image_url": "assets/images/1776963184.jpg",
+      "image_url": "assets/images/1776941535.jpg",
       "company_name": "SJ Architects"
     },
     {
@@ -13,31 +13,32 @@
       "section_type": "Hero",
       "title": "Spaces That Speak Luxury",
       "description": "Designed to reflect elegance and individuality, each project embodies a balance of comfort, style, and timeless appeal.",
-      "image_url": "assets/images/1776965329.jpg",
+      "image_url": "assets/images/1776965151.jpg",
       "company_name": "SJ Architects"
-    },{
+    },
+    {
       "id": 3,
       "section_type": "Hero",
       "title": "Refined Spaces, Thoughtfully Designed",
       "description": "A seamless blend of modern aesthetics and functional elegance, crafted to elevate everyday living.",
-      "image_url": "assets/images/1776965329.jpg",
+      "image_url": "assets/images/1776842524.jpg",
       "company_name": "SJ Architects"
     },
     {
       "id": 4,
       "section_type": "Feature",
-      "title": "Spatial <br><span class='gold italic'>Poetry.</span>",
-      "description": "Architecture is a visual art, and the buildings speak for themselves.",
-      "image_url": "assets/images/1776938660.jpg",
+      "title": "Defined by Vision. Designed for Eternity.",
+      "description": "We create bespoke architectural spaces where every detail is intentional, every material is curated, and every design stands the test of time.",
+      "image_url": "assets/images/1776941535.jpg",
       "company_name": "SJ Architects"
     },
     {
       "id": 5,
       "section_type": "Low",
-      "title": "The intersection <br>of structural <br>integrity and <br><span class='italic'>poetic light.</span>",
-      "description": "Curating a vision where architecture meets emotion. Every project is a testament to the balance of form, function, and the ethereal quality of light and space.",
-      "image_url": "assets/images/1776965336.jpg",
-      "company_name": "SJ Architects"
+      "title": "Where Modern Design Meets Timeless Comfort.",
+      "description": "Crafted with precision and layered with rich materials, this home reflects a perfect harmony of style, space, and function.",
+      "image_url": "assets/images/1776965329.jpg",
+      "company_name": "Minimalist Indian Architecture, 2025"
     }
   ],
   "projects": [
@@ -113,23 +114,6 @@
       ]
     },
     {
-      "id": 6,
-      "title": "Private Estate Residence",
-      "description": "An exclusive private estate featuring sprawling gardens, modern interiors, and a seamless indoor-outdoor living experience.",
-      "location": "Trichy, India",
-      "cover_image": "assets/images/1776966416564120900.jpeg",
-      "project_type": "architecture",
-      "images": [
-        "assets/images/1776966416564120900.jpeg",
-        "assets/images/1776966422342297300.jpeg",
-        "assets/images/1776966434759865100.jpeg",
-        "assets/images/1776966485143749300.jpeg",
-        "assets/images/1776966491931863400.jpeg",
-        "assets/images/1776966491933423900.jpeg",
-        "assets/images/1776966491933964200.jpeg"
-      ]
-    },
-    {
       "id": 7,
       "title": "Urban Mixed-Use Development",
       "description": "A mixed-use development combining retail, residential, and office spaces in a vibrant urban setting.",
@@ -141,59 +125,14 @@
         "assets/images/1776966603501137900.jpeg",
         "assets/images/1776966609598333400.jpeg"
       ]
-    },
-    {
-      "id": 8,
-      "title": "Boutique Hotel Design",
-      "description": "A boutique hospitality project blending traditional architectural elements with contemporary luxury amenities.",
-      "location": "Rameshwaram, India",
-      "cover_image": "assets/images/1776966648913902800.jpeg",
-      "project_type": "architecture",
-      "images": [
-        "assets/images/1776966648913902800.jpeg",
-        "assets/images/1776966648914419500.jpeg",
-        "assets/images/1776966648921199500.jpeg"
-      ]
-    },
-    {
-      "id": 9,
-      "title": "Educational Campus Design",
-      "description": "Modern educational campus with state-of-the-art facilities designed to inspire learning and creativity.",
-      "location": "Salem, India",
-      "cover_image": "assets/images/1776966711851205700.jpeg",
-      "project_type": "construction",
-      "images": [
-        "assets/images/1776966711851205700.jpeg",
-        "assets/images/1776966731307508600.jpeg",
-        "assets/images/1776966741721793700.jpeg"
-      ]
-    },
-    {
-      "id": 10,
-      "title": "Waterfront Living Complex",
-      "description": "A premium waterfront residential complex offering panoramic views and luxurious living spaces.",
-      "location": "Pondicherry, India",
-      "cover_image": "assets/images/1776966753510021200.jpeg",
-      "project_type": "architecture",
-      "images": [
-        "assets/images/1776966753510021200.jpeg",
-        "assets/images/1776966753514640500.jpeg",
-        "assets/images/1776966753517216900.jpeg"
-      ]
     }
   ],
   "videos": [
     {
       "id": 1,
-      "title": "Architecture Reel 2024",
-      "description": "A highlight reel of our most impactful designs from the past year.",
+      "title": "Elevating Everyday Living",
+      "description": "Designed with precision to bring elegance, comfort, and modern luxury into every corner",
       "video_url": "assets/videos/1776944186.mp4"
-    },
-    {
-      "id": 2,
-      "title": "Design Process",
-      "description": "Behind the scenes of our creative design process.",
-      "video_url": "assets/videos/1776443592.mp4"
     }
   ],
   "feedbacks": [
@@ -218,52 +157,38 @@
   ],
   "about": {
     "id": 1,
-    "image": "assets/images/1776963607.jpeg",
-    "title": "SJ Architects",
+    "image": "assets/images/1776938660.jpg",
+    "title": "SJ ARCHITECTS & BUILDERS",
     "heading": "Crafting Modern Excellence",
-    "description": "With over 10 years of experience, we specialize in creating sustainable and aesthetic urban spaces that redefine luxury and functionality.",
-    "craft_title": "Detail & Craft",
-    "craft_heading": "Precision in Every Centimeter.",
-    "craft_f1_title": "Sustainable Sourcing",
-    "craft_f1_desc": "We prioritize local, reclaimed materials that tell a story of their origin while minimizing carbon footprint.",
-    "craft_f2_title": "Lighting Analysis",
-    "craft_f2_desc": "Every window placement is calculated to maximize natural light based on the sun's seasonal path."
+    "description": "SJ Architects & Builders is a trusted name in architecture and construction in Madurai, delivering thoughtfully designed spaces with precision and care. We offer complete, end-to-end solutions—from architectural planning and design to construction and final handover. With a strong focus on quality, detail, and modern living, we bring together innovative design, skilled craftsmanship, and reliable execution. Every project we undertake is carefully managed, ensuring the right balance of aesthetics, functionality, and durability. Whether you're planning your dream home or a bespoke residential project, SJ Architects & Builders stands as a dependable partner—committed to turning your vision into a space that is elegant, efficient, and built to last.",
+    "craft_title": "Test Detail & Craft",
+    "craft_heading": "Light & Spatial Harmony",
+    "craft_f1_title": "Sustainable Design",
+    "craft_f1_desc": "We embrace eco-conscious architecture by using locally sourced and sustainable materials, creating spaces that are both timeless and environmentally responsible.",
+    "craft_f2_title": "Smart Space Planning",
+    "craft_f2_desc": "Every layout is thoughtfully designed to maximize natural light, ventilation, and functionality—ensuring comfort and efficiency in every project."
   },
   "profile": {
     "id": 1,
-    "image": "assets/images/1776963184.jpg",
-    "title": "J Shafathullah",
+    "image": "assets/images/1776940695.jpeg",
+    "title": "Lead Architect",
     "description": "Our vision is to blend innovation with traditional craftsmanship to create timeless architectural masterpieces."
   },
   "experiences": [
     {
       "id": 1,
-      "year": "2024",
-      "title": "Leading Innovation Award",
-      "description": "Recognized for pioneering sustainable design in corporate architecture.",
+      "year": "2023",
+      "title": "The Beginning of Our Journey",
+      "description": "The Beginning of Our Journey In 2023, we took our first step toward creating impactful digital experiences. What started as an idea has grown into a passionate mission to build quality-driven solutions for the future.",
       "icon": "award"
-    },
-    {
-      "id": 2,
-      "year": "2022",
-      "title": "100th Project Milestone",
-      "description": "Completed our 100th successful residential project in Tamil Nadu.",
-      "icon": "milestone"
-    },
-    {
-      "id": 3,
-      "year": "2018",
-      "title": "Firm Founded",
-      "description": "SJ Architects was established with a mission to transform urban living.",
-      "icon": "building"
     }
   ],
   "location": {
     "id": 1,
     "name": "SJ Architects & Builders",
-    "address": "123 Architecture Lane, OMR",
-    "city": "Chennai",
-    "postal_code": "600001",
+    "address": "22D Kondu Tholu,north street,east sandai pettai",
+    "city": "Madurai",
+    "postal_code": "625009",
     "country": "India",
     "lat": 9.916575199999997,
     "lng": 78.13917190000001,
@@ -275,7 +200,7 @@
   },
   "company_register": {
     "id": 1,
-    "title": "© 2024 SJ ARCHITECTS & BUILDERS. ALL RIGHTS RESERVED.",
+    "title": "SJ ARCHITECTS & BUILDERS",
     "created_at": "2024-01-01"
   }
 }
